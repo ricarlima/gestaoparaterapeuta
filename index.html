@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover"
+    />
+    <title>MemberApp - Gestão de Conteúdo</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!--
+      Let modern browsers track the dynamic viewport themselves. A pixel height
+      captured during iOS PWA startup/restore can stay smaller than the viewport
+      and leave an empty strip below the entire app, including HTML lessons.
+      Keep the measured height only for browsers without dynamic viewport units.
+    -->
+    <script>
+      (function () {
+        if (window.CSS && window.CSS.supports("height", "100dvh")) {
+          document.documentElement.style.setProperty("--app-height", "100dvh");
+          return;
+        }
+
+        function setAppHeight() {
+          document.documentElement.style.setProperty(
+            "--app-height",
+            window.innerHeight + "px",
+          );
+        }
+        setAppHeight();
+        window.addEventListener("resize", setAppHeight);
+        window.addEventListener("orientationchange", setAppHeight);
+        window.addEventListener("pageshow", setAppHeight);
+      })();
+    </script>
+
+    <!-- Dynamic PWA manifest per tenant: each school gets its own name, color and icon -->
+    <script>
+      (function () {
+        try {
+          var host = window.location.hostname
+            .replace(/^www\./, "")
+            .toLowerCase();
+          var isKnownPlatformBase =
+            host === "memberapp.pro" ||
+            host.endsWith(".memberapp.pro") ||
+            host.endsWith(".vercel.app");
+          // Only treat MemberApp's own panel/landing hosts as non-tenant —
+          // custom school domains like app.comesimple.com are client domains.
+          var isNonTenantHost =
+            host === "localhost" ||
+            host === "app.localhost" ||
+            host === "adm.localhost" ||
+            host === "memberapp.pro" ||
+            host === "auth.memberapp.pro" ||
+            (isKnownPlatformBase &&
+              (host.startsWith("app.") || host.startsWith("adm.")));
+          if (!isNonTenantHost) {
+            var link = document.createElement("link");
+            link.rel = "manifest";
+            link.href =
+              "/pwa-manifest.webmanifest?host=" + encodeURIComponent(host);
+            document.head.appendChild(link);
+          }
+        } catch (e) {
+          // Silently fail
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply brand color and favicon from cache immediately to prevent FOUC -->
+    <script>
+      (function () {
+        try {
+          const hostname = window.location.hostname
+            .replace(/^www\./, "")
+            .toLowerCase();
+          const pathname = window.location.pathname;
+          const isKnownPlatformBase =
+            hostname.endsWith(".memberapp.pro") ||
+            hostname.endsWith(".vercel.app");
+          const isAdminDomain =
+            hostname === "localhost" ||
+            hostname === "app.localhost" ||
+            hostname === "adm.localhost" ||
+            (isKnownPlatformBase &&
+              (hostname.startsWith("app.") || hostname.startsWith("adm.")));
+          // On admin domain, only apply cache if we're in an app route (e.g., /app/123)
+          const isAppRoute = pathname.startsWith("/app/");
+
+          // Apply theme immediately from cache to prevent flashing (FOUC)
+          try {
+            const cachedTheme =
+              localStorage.getItem("theme::" + hostname) ||
+              localStorage.getItem("theme");
+            if (cachedTheme === "dark") {
+              document.documentElement.classList.add("dark");
+              document.documentElement.classList.remove("theme-misto");
+            } else if (cachedTheme === "misto") {
+              document.documentElement.classList.remove("dark");
+              document.documentElement.classList.add("theme-misto");
+            } else if (cachedTheme === "light") {
+              document.documentElement.classList.remove("dark");
+              document.documentElement.classList.remove("theme-misto");
+            }
+          } catch (e) {
+            // Silently fail if localStorage is blocked
+          }
+
+          // Keep page title stable during app boot to avoid flashing default title.
+          const shouldApplyTitleCache = !isAdminDomain || isAppRoute;
+          if (shouldApplyTitleCache) {
+            const cachedTitle = localStorage.getItem("mk.cachedAppTitle");
+            if (cachedTitle && cachedTitle.trim()) {
+              document.title = cachedTitle.trim();
+            }
+          }
+
+          // For brand color: never apply on admin domain to avoid leaking colors between apps
+          if (!isAdminDomain) {
+            const cachedColor = localStorage.getItem("brand_color");
+            if (cachedColor && /^#[0-9A-Fa-f]{6}$/.test(cachedColor)) {
+              document.documentElement.style.setProperty(
+                "--brand-color",
+                cachedColor,
+              );
+              document.documentElement.style.setProperty(
+                "--action-primary",
+                cachedColor,
+              );
+              document.documentElement.style.setProperty(
+                "--action-primary-hover",
+                "color-mix(in srgb, " + cachedColor + " 88%, #000)",
+              );
+              document.documentElement.style.setProperty(
+                "--action-primary-active",
+                "color-mix(in srgb, " + cachedColor + " 76%, #000)",
+              );
+              document.documentElement.style.setProperty(
+                "--border-focus",
+                cachedColor,
+              );
+
+              const hex = cachedColor.replace("#", "");
+              const r = parseInt(hex.substring(0, 2), 16);
+              const g = parseInt(hex.substring(2, 4), 16);
+              const b = parseInt(hex.substring(4, 6), 16);
+
+              if (!isNaN(r) && !isNaN(g) && !isNaN(b)) {
+                document.documentElement.style.setProperty(
+                  "--brand-rgb",
+                  r + " " + g + " " + b,
+                );
+                document.documentElement.style.setProperty(
+                  "--action-primary-rgb",
+                  r + " " + g + " " + b,
+                );
+              }
+            }
+          }
+
+          // For favicon + apple-touch-icon: apply cache on client domains and app routes.
+          // In admin app routes we use scoped cache key by app id/slug.
+          const shouldApplyFaviconCache = !isAdminDomain || isAppRoute;
+          if (shouldApplyFaviconCache) {
+            const appIdOrSlug = isAppRoute ? pathname.split("/")[2] : null;
+            const scopedKey = appIdOrSlug ? `favicon_url:${appIdOrSlug}` : null;
+            const cachedFavicon =
+              (scopedKey && localStorage.getItem(scopedKey)) ||
+              localStorage.getItem("favicon_url");
+            if (cachedFavicon) {
+              // Browser favicon
+              const faviconLink = document.querySelector('link[rel="icon"]');
+              if (faviconLink) faviconLink.setAttribute("href", cachedFavicon);
+
+              // iOS home screen icon — applied before React loads so iOS
+              // sees the correct icon even if the user adds to home screen
+              // during the initial page load before hydration.
+              const appleIconLink = document.querySelector(
+                'link[rel="apple-touch-icon"]',
+              );
+              if (appleIconLink)
+                appleIconLink.setAttribute("href", cachedFavicon);
+            }
+          }
+
+          // theme-color: update immediately from cache so the browser/iOS status
+          // bar shows the school's brand color from the very first frame.
+          if (!isAdminDomain) {
+            const cachedColor = localStorage.getItem("brand_color");
+            if (cachedColor && /^#[0-9A-Fa-f]{6}$/.test(cachedColor)) {
+              const themeColorMeta =
+                document.getElementById("meta-theme-color");
+              if (themeColorMeta)
+                themeColorMeta.setAttribute("content", cachedColor);
+            }
+          }
+        } catch (e) {
+          // Silently fail if localStorage is not available
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cv4Iiwvy.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-BMvRWrKw.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-CR_SFjzW.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-CIaWymnL.js">
+    <link rel="modulepreload" crossorigin href="/assets/ui-CbAbaoXC.js">
+    <link rel="modulepreload" crossorigin href="/assets/recharts-C6u6gCX9.js">
+    <link rel="modulepreload" crossorigin href="/assets/editor-COQG8QnJ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Csa7pF70.css">
+  </head>
+
+  <body class="bg-background-light text-text-primary-light antialiased">
+    <div id="root"></div>
+  </body>
+</html>
