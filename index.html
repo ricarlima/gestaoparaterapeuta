@@ -1,231 +1,327 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, viewport-fit=cover"
-    />
-    <title>MemberApp - Gestão de Conteúdo</title>
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skip - Página não encontrada</title>
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <link rel="icon" href="https://goskip.dev/favicon.ico?v=2" sizes="32x32" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!--
-      Let modern browsers track the dynamic viewport themselves. A pixel height
-      captured during iOS PWA startup/restore can stay smaller than the viewport
-      and leave an empty strip below the entire app, including HTML lessons.
-      Keep the measured height only for browsers without dynamic viewport units.
-    -->
-    <script>
-      (function () {
-        if (window.CSS && window.CSS.supports("height", "100dvh")) {
-          document.documentElement.style.setProperty("--app-height", "100dvh");
-          return;
-        }
-
-        function setAppHeight() {
-          document.documentElement.style.setProperty(
-            "--app-height",
-            window.innerHeight + "px",
-          );
-        }
-        setAppHeight();
-        window.addEventListener("resize", setAppHeight);
-        window.addEventListener("orientationchange", setAppHeight);
-        window.addEventListener("pageshow", setAppHeight);
-      })();
-    </script>
-
-    <!-- Dynamic PWA manifest per tenant: each school gets its own name, color and icon -->
-    <script>
-      (function () {
-        try {
-          var host = window.location.hostname
-            .replace(/^www\./, "")
-            .toLowerCase();
-          var isKnownPlatformBase =
-            host === "memberapp.pro" ||
-            host.endsWith(".memberapp.pro") ||
-            host.endsWith(".vercel.app");
-          // Only treat MemberApp's own panel/landing hosts as non-tenant —
-          // custom school domains like app.comesimple.com are client domains.
-          var isNonTenantHost =
-            host === "localhost" ||
-            host === "app.localhost" ||
-            host === "adm.localhost" ||
-            host === "memberapp.pro" ||
-            host === "auth.memberapp.pro" ||
-            (isKnownPlatformBase &&
-              (host.startsWith("app.") || host.startsWith("adm.")));
-          if (!isNonTenantHost) {
-            var link = document.createElement("link");
-            link.rel = "manifest";
-            link.href =
-              "/pwa-manifest.webmanifest?host=" + encodeURIComponent(host);
-            document.head.appendChild(link);
-          }
-        } catch (e) {
-          // Silently fail
-        }
-      })();
-    </script>
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Apply brand color and favicon from cache immediately to prevent FOUC -->
-    <script>
-      (function () {
-        try {
-          const hostname = window.location.hostname
-            .replace(/^www\./, "")
-            .toLowerCase();
-          const pathname = window.location.pathname;
-          const isKnownPlatformBase =
-            hostname.endsWith(".memberapp.pro") ||
-            hostname.endsWith(".vercel.app");
-          const isAdminDomain =
-            hostname === "localhost" ||
-            hostname === "app.localhost" ||
-            hostname === "adm.localhost" ||
-            (isKnownPlatformBase &&
-              (hostname.startsWith("app.") || hostname.startsWith("adm.")));
-          // On admin domain, only apply cache if we're in an app route (e.g., /app/123)
-          const isAppRoute = pathname.startsWith("/app/");
-
-          // Apply theme immediately from cache to prevent flashing (FOUC)
-          try {
-            const cachedTheme =
-              localStorage.getItem("theme::" + hostname) ||
-              localStorage.getItem("theme");
-            if (cachedTheme === "dark") {
-              document.documentElement.classList.add("dark");
-              document.documentElement.classList.remove("theme-misto");
-            } else if (cachedTheme === "misto") {
-              document.documentElement.classList.remove("dark");
-              document.documentElement.classList.add("theme-misto");
-            } else if (cachedTheme === "light") {
-              document.documentElement.classList.remove("dark");
-              document.documentElement.classList.remove("theme-misto");
-            }
-          } catch (e) {
-            // Silently fail if localStorage is blocked
-          }
-
-          // Keep page title stable during app boot to avoid flashing default title.
-          const shouldApplyTitleCache = !isAdminDomain || isAppRoute;
-          if (shouldApplyTitleCache) {
-            const cachedTitle = localStorage.getItem("mk.cachedAppTitle");
-            if (cachedTitle && cachedTitle.trim()) {
-              document.title = cachedTitle.trim();
-            }
-          }
-
-          // For brand color: never apply on admin domain to avoid leaking colors between apps
-          if (!isAdminDomain) {
-            const cachedColor = localStorage.getItem("brand_color");
-            if (cachedColor && /^#[0-9A-Fa-f]{6}$/.test(cachedColor)) {
-              document.documentElement.style.setProperty(
-                "--brand-color",
-                cachedColor,
-              );
-              document.documentElement.style.setProperty(
-                "--action-primary",
-                cachedColor,
-              );
-              document.documentElement.style.setProperty(
-                "--action-primary-hover",
-                "color-mix(in srgb, " + cachedColor + " 88%, #000)",
-              );
-              document.documentElement.style.setProperty(
-                "--action-primary-active",
-                "color-mix(in srgb, " + cachedColor + " 76%, #000)",
-              );
-              document.documentElement.style.setProperty(
-                "--border-focus",
-                cachedColor,
-              );
-
-              const hex = cachedColor.replace("#", "");
-              const r = parseInt(hex.substring(0, 2), 16);
-              const g = parseInt(hex.substring(2, 4), 16);
-              const b = parseInt(hex.substring(4, 6), 16);
-
-              if (!isNaN(r) && !isNaN(g) && !isNaN(b)) {
-                document.documentElement.style.setProperty(
-                  "--brand-rgb",
-                  r + " " + g + " " + b,
-                );
-                document.documentElement.style.setProperty(
-                  "--action-primary-rgb",
-                  r + " " + g + " " + b,
-                );
-              }
-            }
-          }
-
-          // For favicon + apple-touch-icon: apply cache on client domains and app routes.
-          // In admin app routes we use scoped cache key by app id/slug.
-          const shouldApplyFaviconCache = !isAdminDomain || isAppRoute;
-          if (shouldApplyFaviconCache) {
-            const appIdOrSlug = isAppRoute ? pathname.split("/")[2] : null;
-            const scopedKey = appIdOrSlug ? `favicon_url:${appIdOrSlug}` : null;
-            const cachedFavicon =
-              (scopedKey && localStorage.getItem(scopedKey)) ||
-              localStorage.getItem("favicon_url");
-            if (cachedFavicon) {
-              // Browser favicon
-              const faviconLink = document.querySelector('link[rel="icon"]');
-              if (faviconLink) faviconLink.setAttribute("href", cachedFavicon);
-
-              // iOS home screen icon — applied before React loads so iOS
-              // sees the correct icon even if the user adds to home screen
-              // during the initial page load before hydration.
-              const appleIconLink = document.querySelector(
-                'link[rel="apple-touch-icon"]',
-              );
-              if (appleIconLink)
-                appleIconLink.setAttribute("href", cachedFavicon);
-            }
-          }
-
-          // theme-color: update immediately from cache so the browser/iOS status
-          // bar shows the school's brand color from the very first frame.
-          if (!isAdminDomain) {
-            const cachedColor = localStorage.getItem("brand_color");
-            if (cachedColor && /^#[0-9A-Fa-f]{6}$/.test(cachedColor)) {
-              const themeColorMeta =
-                document.getElementById("meta-theme-color");
-              if (themeColorMeta)
-                themeColorMeta.setAttribute("content", cachedColor);
-            }
-          }
-        } catch (e) {
-          // Silently fail if localStorage is not available
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family:
+          'Inter',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #0a0a0f;
+        color: #f5f5f7;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .container {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 40px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-sizing: border-box;
+        background: #131319;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      }
+      .logo {
+        display: block;
+        width: 72px;
+        height: auto;
+        margin-bottom: 24px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        border-radius: 999px;
+        padding: 5px 12px;
+        margin-bottom: 16px;
+      }
+      .tag-preview {
+        color: #4f9dff;
+        background: rgba(79, 157, 255, 0.12);
+        border: 1px solid rgba(79, 157, 255, 0.35);
+      }
+      .tag-production {
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.12);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+      }
+      .tag-not-found {
+        color: #a6a6b3;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 0 12px;
+        color: #f5f5f7;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      p {
+        font-size: 1rem;
+        color: #a6a6b3;
+        margin: 0 0 20px;
+        line-height: 1.6;
+        max-width: 90%;
+      }
+      #error-description-2 {
+        font-size: 0.85rem;
+        color: #fbbf24;
+      }
+      .details {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: #1a1a22;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.875rem;
+        color: #a6a6b3;
+        text-align: left;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+      }
+      .details strong {
+        color: #f5f5f7;
+      }
+      .details code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #f5f5f7;
+      }
+      a {
+        text-decoration: none;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+        border: none;
+        cursor: pointer;
+      }
+      .btn:focus-visible {
+        outline: 2px solid #c3b0ff;
+        outline-offset: 2px;
+      }
+      .btn-primary {
+        background: #8b51ff;
+        color: #fff;
+        box-shadow: 0 2px 8px 0 rgba(139, 81, 255, 0.25);
+      }
+      .btn-primary:hover {
+        background: #7f2ef9;
+        box-shadow: 0 4px 16px 0 rgba(139, 81, 255, 0.35);
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: #f5f5f7;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      footer {
+        width: 100%;
+        padding: 16px 0 8px 0;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #6c6c78;
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 28px 16px;
         }
-      })();
-    </script>
-    <script type="module" crossorigin src="/assets/index-Cv4Iiwvy.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-BMvRWrKw.js">
-    <link rel="modulepreload" crossorigin href="/assets/motion-CR_SFjzW.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabase-CIaWymnL.js">
-    <link rel="modulepreload" crossorigin href="/assets/ui-CbAbaoXC.js">
-    <link rel="modulepreload" crossorigin href="/assets/recharts-C6u6gCX9.js">
-    <link rel="modulepreload" crossorigin href="/assets/editor-COQG8QnJ.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Csa7pF70.css">
+        .logo {
+          width: 56px;
+        }
+        h1 {
+          font-size: 1.25rem;
+        }
+        p {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
   </head>
+  <body>
+    <main>
+      <div class="container">
+        <svg
+          class="logo"
+          viewBox="0 0 92 80"
+          role="img"
+          aria-label="Skip"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M2.12794 43.6169C0.814764 41.3876 0.814762 38.6213 2.12794 36.392L18.587 8.4508C19.2689 7.29325 20.9385 7.27995 21.6387 8.42649L38.6585 36.2948C40.0495 38.5723 40.0495 41.4366 38.6585 43.7141L21.6387 71.5824C20.9385 72.7289 19.2689 72.7156 18.587 71.5581L2.12794 43.6169Z"
+            fill="#8B51FF"
+          />
+          <path
+            d="M66.6065 0C69.1274 0 71.4602 1.33345 72.7394 3.50562L87.6263 28.7839C88.5509 30.354 86.7983 32.1341 85.2141 31.234L36.095 3.32644C34.5065 2.42392 35.147 0 36.974 0H66.6065Z"
+            fill="#8B51FF"
+          />
+          <path
+            d="M36.974 80C35.147 80 34.5065 77.5761 36.095 76.6736L85.2141 48.7661C86.7983 47.866 88.5509 49.6461 87.6263 51.2161L72.7394 76.4944C71.4602 78.6666 69.1274 80 66.6065 80H36.974Z"
+            fill="#8B51FF"
+          />
+          <path
+            d="M20.107 5.76748C20.1317 5.75402 20.1585 5.78152 20.1444 5.80586C20.1302 5.83048 20.0925 5.82036 20.0925 5.79192C20.0925 5.78173 20.0981 5.77236 20.107 5.76748Z"
+            fill="#8B51FF"
+          />
+          <path d="M20.0925 74.114L20.2034 74.2988L20.0925 74.2341V74.114Z" fill="#8B51FF" />
+          <path d="M91.1 34.5798V34.6907L91.0076 34.5244L91.1 34.5798Z" fill="#8B51FF" />
+          <path
+            d="M91.0885 45.4231C91.0671 45.4359 91.0428 45.4117 91.0554 45.3903C91.0678 45.3692 91.1001 45.378 91.1001 45.4025C91.1001 45.4109 91.0957 45.4187 91.0885 45.4231Z"
+            fill="#8B51FF"
+          />
+        </svg>
+        <span class="tag tag-not-found" id="error-context">Erro 404</span>
+        <h1 id="error-title">Não encontramos essa página.</h1>
+        <p id="error-description">
+          O endereço pode estar incorreto ou o projeto ainda não está disponível nesse ambiente.
+        </p>
+        <p id="error-description-2" style="display: none">
+          Se você já publicou o projeto, ele pode demorar até 1 minuto para estar disponível.
+        </p>
 
-  <body class="bg-background-light text-text-primary-light antialiased">
-    <div id="root"></div>
-  </body>
+        <div class="details" id="details-box" style="display: none">
+          <div><strong>Projeto:</strong> <code id="project-id"></code></div>
+          <div style="margin-top: 6px"><strong>Ambiente:</strong> <span id="env-label"></span></div>
+        </div>
+
+        <div class="actions">
+          <a
+            class="btn btn-primary"
+            href="https://goskip.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir Skip
+          </a>
+          <a class="btn btn-secondary" href="javascript:location.reload()">Tentar novamente</a>
+        </div>
+      </div>
+    </main>
+    <footer>&copy; 2025 Skip. Todos os direitos reservados.</footer>
+
+    <script>
+      ;(function () {
+        var host = window.location.hostname
+        var context = 'not_found'
+        var project = ''
+
+        var previewMatch = host.match(/^(.+?)--preview\./)
+        if (previewMatch) {
+          context = 'preview'
+          project = previewMatch[1]
+        } else {
+          var parts = host.split('.')
+          if (
+            parts.length > 1 &&
+            parts[0] !== 'localhost' &&
+            parts[0] !== 'goskip' &&
+            parts[0] !== 'appserver'
+          ) {
+            context = 'production'
+            project = parts[0]
+          }
+        }
+
+        var contextEl = document.getElementById('error-context')
+        var titleEl = document.getElementById('error-title')
+        var descriptionEl = document.getElementById('error-description')
+        var description2El = document.getElementById('error-description-2')
+        var projectEl = document.getElementById('project-id')
+        var envLabel = document.getElementById('env-label')
+        var detailsBox = document.getElementById('details-box')
+        if (project) {
+          projectEl.textContent = project
+          detailsBox.style.display = 'block'
+        }
+
+        if (context === 'preview') {
+          contextEl.textContent = 'Preview indisponível'
+          contextEl.className = 'tag tag-preview'
+          titleEl.textContent = 'A versão de preview ainda não está pronta.'
+          descriptionEl.textContent =
+            'Esse projeto ainda não possui build de desenvolvimento disponível. Gere um novo build no Builder para criar ou atualizar o preview.'
+          envLabel.textContent = 'Preview (desenvolvimento)'
+          return
+        }
+
+        if (context === 'production') {
+          contextEl.textContent = 'Produção não publicada'
+          contextEl.className = 'tag tag-production'
+          titleEl.textContent = 'Esse app ainda não foi publicado.'
+          descriptionEl.textContent =
+            'A URL de produção só fica disponível após clicar em "Publicar" no Builder. Até lá, use a URL de preview para validar alterações.'
+          envLabel.textContent = 'Produção'
+          description2El.style.display = 'block'
+          return
+        }
+
+        contextEl.textContent = 'Página não encontrada'
+        contextEl.className = 'tag tag-not-found'
+        titleEl.textContent = 'Não encontramos esse endereço.'
+        descriptionEl.textContent =
+          'Verifique se o endereço está correto. Se o problema persistir, acesse o Skip e tente novamente.'
+      })()
+    </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7004b19d732d43b298810595cc4050b1","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
