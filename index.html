@@ -1,327 +1,2480 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skip - Página não encontrada</title>
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0f" />
-    <link rel="icon" href="https://goskip.dev/favicon.ico?v=2" sizes="32x32" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        font-family:
-          'Inter',
-          system-ui,
-          -apple-system,
-          sans-serif;
-        background: #0a0a0f;
-        color: #f5f5f7;
-        -webkit-font-smoothing: antialiased;
-      }
-      main {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-      }
-      .container {
-        max-width: 520px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 40px 28px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        box-sizing: border-box;
-        background: #131319;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        border-radius: 18px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-      }
-      .logo {
-        display: block;
-        width: 72px;
-        height: auto;
-        margin-bottom: 24px;
-      }
-      .tag {
-        display: inline-flex;
-        align-items: center;
-        font-size: 0.75rem;
-        font-weight: 500;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        border-radius: 999px;
-        padding: 5px 12px;
-        margin-bottom: 16px;
-      }
-      .tag-preview {
-        color: #4f9dff;
-        background: rgba(79, 157, 255, 0.12);
-        border: 1px solid rgba(79, 157, 255, 0.35);
-      }
-      .tag-production {
-        color: #fbbf24;
-        background: rgba(251, 191, 36, 0.12);
-        border: 1px solid rgba(251, 191, 36, 0.35);
-      }
-      .tag-not-found {
-        color: #a6a6b3;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-      }
-      h1 {
-        font-size: 1.5rem;
-        font-weight: 700;
-        margin: 0 0 12px;
-        color: #f5f5f7;
-        line-height: 1.3;
-        letter-spacing: -0.01em;
-      }
-      p {
-        font-size: 1rem;
-        color: #a6a6b3;
-        margin: 0 0 20px;
-        line-height: 1.6;
-        max-width: 90%;
-      }
-      #error-description-2 {
-        font-size: 0.85rem;
-        color: #fbbf24;
-      }
-      .details {
-        width: 100%;
-        padding: 12px 16px;
-        border-radius: 10px;
-        background: #1a1a22;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 0.875rem;
-        color: #a6a6b3;
-        text-align: left;
-        margin-bottom: 20px;
-        box-sizing: border-box;
-      }
-      .details strong {
-        color: #f5f5f7;
-      }
-      .details code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.8rem;
-        background: rgba(255, 255, 255, 0.08);
-        padding: 2px 6px;
-        border-radius: 4px;
-        color: #f5f5f7;
-      }
-      a {
-        text-decoration: none;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        padding: 12px 20px;
-        font-weight: 500;
-        font-size: 0.95rem;
-        transition:
-          background 0.2s,
-          box-shadow 0.2s;
-        border: none;
-        cursor: pointer;
-      }
-      .btn:focus-visible {
-        outline: 2px solid #c3b0ff;
-        outline-offset: 2px;
-      }
-      .btn-primary {
-        background: #8b51ff;
-        color: #fff;
-        box-shadow: 0 2px 8px 0 rgba(139, 81, 255, 0.25);
-      }
-      .btn-primary:hover {
-        background: #7f2ef9;
-        box-shadow: 0 4px 16px 0 rgba(139, 81, 255, 0.35);
-      }
-      .btn-secondary {
-        background: rgba(255, 255, 255, 0.06);
-        color: #f5f5f7;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-      }
-      .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-      footer {
-        width: 100%;
-        padding: 16px 0 8px 0;
-        text-align: center;
-        font-size: 0.85rem;
-        color: #6c6c78;
-      }
-      @media (max-width: 600px) {
-        .container {
-          padding: 28px 16px;
-        }
-        .logo {
-          width: 56px;
-        }
-        h1 {
-          font-size: 1.25rem;
-        }
-        p {
-          font-size: 0.9rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <div class="container">
-        <svg
-          class="logo"
-          viewBox="0 0 92 80"
-          role="img"
-          aria-label="Skip"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M2.12794 43.6169C0.814764 41.3876 0.814762 38.6213 2.12794 36.392L18.587 8.4508C19.2689 7.29325 20.9385 7.27995 21.6387 8.42649L38.6585 36.2948C40.0495 38.5723 40.0495 41.4366 38.6585 43.7141L21.6387 71.5824C20.9385 72.7289 19.2689 72.7156 18.587 71.5581L2.12794 43.6169Z"
-            fill="#8B51FF"
-          />
-          <path
-            d="M66.6065 0C69.1274 0 71.4602 1.33345 72.7394 3.50562L87.6263 28.7839C88.5509 30.354 86.7983 32.1341 85.2141 31.234L36.095 3.32644C34.5065 2.42392 35.147 0 36.974 0H66.6065Z"
-            fill="#8B51FF"
-          />
-          <path
-            d="M36.974 80C35.147 80 34.5065 77.5761 36.095 76.6736L85.2141 48.7661C86.7983 47.866 88.5509 49.6461 87.6263 51.2161L72.7394 76.4944C71.4602 78.6666 69.1274 80 66.6065 80H36.974Z"
-            fill="#8B51FF"
-          />
-          <path
-            d="M20.107 5.76748C20.1317 5.75402 20.1585 5.78152 20.1444 5.80586C20.1302 5.83048 20.0925 5.82036 20.0925 5.79192C20.0925 5.78173 20.0981 5.77236 20.107 5.76748Z"
-            fill="#8B51FF"
-          />
-          <path d="M20.0925 74.114L20.2034 74.2988L20.0925 74.2341V74.114Z" fill="#8B51FF" />
-          <path d="M91.1 34.5798V34.6907L91.0076 34.5244L91.1 34.5798Z" fill="#8B51FF" />
-          <path
-            d="M91.0885 45.4231C91.0671 45.4359 91.0428 45.4117 91.0554 45.3903C91.0678 45.3692 91.1001 45.378 91.1001 45.4025C91.1001 45.4109 91.0957 45.4187 91.0885 45.4231Z"
-            fill="#8B51FF"
-          />
-        </svg>
-        <span class="tag tag-not-found" id="error-context">Erro 404</span>
-        <h1 id="error-title">Não encontramos essa página.</h1>
-        <p id="error-description">
-          O endereço pode estar incorreto ou o projeto ainda não está disponível nesse ambiente.
-        </p>
-        <p id="error-description-2" style="display: none">
-          Se você já publicou o projeto, ele pode demorar até 1 minuto para estar disponível.
-        </p>
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Consultório Sereno · Gestão para Terapeutas</title>
+<style>
+/* Skip artifact shell — fixed styles served beside every artifact.
+   Tokens, utilities and components (basecoat 1.0 markup, no CDN); artifacts
+   override --accent for their own identity. */
+:root {
+  color-scheme: light dark;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-text: color-mix(in srgb, var(--accent) 72%, #000);
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --text: #14171f;
+  --text-muted: #5b6472;
+  --border: rgba(20, 23, 31, 0.10);
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(20, 23, 31, 0.08);
+  --space: 16px;
+  --success: #0a7a35;
+  --danger: #c0262d;
+  --warning: #8a5300;
+}
+/* Theme resolution. Without data-theme the viewer's system preference decides,
+   as it always did. With it, the artifact's own choice wins in BOTH directions:
+   a page that hardcodes one palette must not be handed the opposite set of
+   tokens by the machine it happens to be opened on. The dark values appear
+   twice because a media query cannot be folded into a selector list.
+   The attribute sits inside :where() so these blocks keep the specificity of a
+   bare :root — the page's own <style> is linked after this file and must go on
+   overriding any token it wants, exactly as it could before. */
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+    --bg: #101318;
+    --surface: #181c23;
+    --text: #eef1f6;
+    --text-muted: #9aa4b2;
+    --border: rgba(238, 241, 246, 0.12);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+  }
+}
+:root:where([data-theme="dark"]) {
+  color-scheme: dark;
+  --accent-text: color-mix(in srgb, var(--accent) 78%, #fff);
+  --bg: #101318;
+  --surface: #181c23;
+  --text: #eef1f6;
+  --text-muted: #9aa4b2;
+  --border: rgba(238, 241, 246, 0.12);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+:root:where([data-theme="light"]) { color-scheme: light; }
+/* Pages generated before the shell had its own components still link the
+   basecoat CDN, which reads its own tokens and switches theme only on a
+   .dark class. Bridged to the shell's, whatever of it those pages use takes
+   the page's accent and follows the declared theme. Its --accent token is a
+   hover tint, renamed in its theme as --color-accent; the shell's --accent is
+   the brand colour, so the tint is derived from it here. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-contrast);
+  --secondary: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --secondary-foreground: var(--text);
+  --muted: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --muted-foreground: var(--text-muted);
+  --color-accent: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --color-accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--accent);
+}
+* { box-sizing: border-box; }
+/* The reset the pages were written against: they all linked basecoat, which
+   ships Tailwind's. Its components now live here, so the reset does too. */
+*, ::before, ::after, ::backdrop { margin: 0; padding: 0; border: 0 solid; }
+/* Preflight's rule too: without it a component class that sets display
+   (.alert, .card, .btn…) beats the hidden attribute and shows the element. */
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+.hidden { display: none !important; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { color: inherit; text-decoration: inherit; }
+b, strong { font-weight: bolder; }
+ol, ul, menu { list-style: none; }
+svg, video, canvas, iframe { display: block; vertical-align: middle; }
+button, input, select, textarea { color: inherit; background-color: transparent; border-radius: 0; }
+table { border-collapse: collapse; }
+hr { height: 0; color: inherit; border-top-width: 1px; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
 
-        <div class="details" id="details-box" style="display: none">
-          <div><strong>Projeto:</strong> <code id="project-id"></code></div>
-          <div style="margin-top: 6px"><strong>Ambiente:</strong> <span id="env-label"></span></div>
-        </div>
+.shell-container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.shell-section { padding: calc(var(--space) * 2) 0; }
+.shell-grid { display: grid; gap: var(--space); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.shell-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: var(--space); }
+.shell-footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 13px; }
 
-        <div class="actions">
-          <a
-            class="btn btn-primary"
-            href="https://goskip.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Abrir Skip
-          </a>
-          <a class="btn btn-secondary" href="javascript:location.reload()">Tentar novamente</a>
-        </div>
-      </div>
-    </main>
-    <footer>&copy; 2025 Skip. Todos os direitos reservados.</footer>
+.shell-hero { padding: calc(var(--space) * 3) 0 calc(var(--space) * 2); }
+.shell-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
+.shell-hero p { color: var(--text-muted); max-width: 60ch; margin: 0; }
 
-    <script>
-      ;(function () {
-        var host = window.location.hostname
-        var context = 'not_found'
-        var project = ''
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
 
-        var previewMatch = host.match(/^(.+?)--preview\./)
-        if (previewMatch) {
-          context = 'preview'
-          project = previewMatch[1]
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi .kpi-value { font-size: clamp(22px, 2.3vw, 28px); font-weight: 650; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.kpi .kpi-label { font-size: 13px; color: var(--text-muted); }
+.kpi .kpi-delta { font-size: 12.5px; font-weight: 600; }
+.kpi .kpi-delta.up { color: var(--success); }
+.kpi .kpi-delta.down { color: var(--danger); }
+
+table.shell-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.shell-table th {
+  text-align: left; font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600;
+}
+table.shell-table th, table.shell-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--border); }
+table.shell-table td.num, table.shell-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.shell-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.chart-box { width: 100%; min-height: 220px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.chart-legend b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--text-muted); }
+.accent { color: var(--accent-text); }
+.shell-badge, .eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-text);
+}
+/* A pill keeps its content width inside flex and grid columns, which would
+   otherwise stretch it across the card; a centred parent still centres it. */
+.shell-badge, .eyebrow, .badge { width: fit-content; max-width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell-fade { animation: shell-fade 400ms ease both; }
+  @keyframes shell-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Layout and type utilities: what the pages kept spelling in style="".
+   Spacing and type sizes follow Tailwind's scale; there is no Tailwind. */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: var(--space); }
+.between { justify-content: space-between; }
+.grow { flex: 1 1 0; min-width: 0; }
+.cols-2, .cols-3, .cols-4, .cols-5 { display: grid; gap: var(--space); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) {
+  .cols-2, .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) { .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+.m-0 { margin: 0; }
+.mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
+.mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; } .mb-4 { margin-bottom: 16px; } .mb-6 { margin-bottom: 24px; }
+.p-2 { padding: 8px; } .p-3 { padding: 12px; } .p-4 { padding: 16px; } .p-6 { padding: 24px; }
+.text-xs { font-size: 12px; } .text-sm { font-size: 14px; } .text-base { font-size: 16px; }
+.text-lg { font-size: 18px; } .text-xl { font-size: 20px; line-height: 1.35; }
+.text-2xl { font-size: 24px; line-height: 1.25; } .text-3xl { font-size: 30px; line-height: 1.2; }
+.font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+.text-right { text-align: right; } .text-center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+.w-full { width: 100%; }
+.text-success { color: var(--success); } .text-danger { color: var(--danger); } .text-warning { color: var(--warning); }
+
+/* Components, with basecoat 1.0 markup (variants and sizes are data
+   attributes) and the shell tokens, so a page needs neither component CSS
+   nor a CSS framework. An older page that also links basecoat gets these
+   rules after it, over the same properties. */
+button, input, select, textarea { font: inherit; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 14px; border: 1px solid transparent; border-radius: calc(var(--radius) - 2px);
+  background: var(--accent); color: var(--accent-contrast);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.btn[data-variant="secondary"]:hover { background: color-mix(in srgb, var(--text) 14%, var(--surface)); }
+.btn[data-variant="outline"] { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn[data-variant="ghost"] { background: transparent; color: var(--text); }
+.btn[data-variant="outline"]:hover, .btn[data-variant="ghost"]:hover { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.btn[data-variant="destructive"] { background: var(--danger); color: var(--bg); }
+.btn[data-variant="destructive"]:hover { background: color-mix(in srgb, var(--danger) 86%, var(--text)); }
+.btn[data-variant="link"] { height: auto; padding: 0; background: none; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.btn[data-size="sm"] { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn[data-size="lg"] { height: 42px; padding: 0 20px; font-size: 15px; }
+.btn[data-size="icon"] { width: 36px; padding: 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--accent); color: var(--accent-contrast);
+  font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.badge[data-variant="secondary"] { background: color-mix(in srgb, var(--text) 8%, var(--surface)); color: var(--text); }
+.badge[data-variant="outline"] { background: transparent; color: var(--text); border-color: var(--border); }
+.badge[data-variant="destructive"] { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+
+.alert {
+  display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+.alert h2, .alert h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.alert p, .alert section { margin: 0; color: var(--text-muted); }
+.alert[data-variant="destructive"] { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); color: var(--danger); }
+
+.card {
+  display: flex; flex-direction: column; gap: 16px; padding: 20px 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px);
+  background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+}
+.card > header, .card > section, .card > footer { padding: 0 20px; }
+.card > header { display: grid; gap: 4px; }
+.card > header h2, .card > header h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.card > header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.card > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.input {
+  width: 100%; min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px);
+  background: var(--surface); color: var(--text); font-size: 14px;
+}
+textarea.input { min-height: 84px; resize: vertical; }
+.input::placeholder { color: var(--text-muted); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.field [role="alert"] { color: var(--danger); font-size: 13px; }
+
+dialog.dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px);
+  background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+dialog.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.dialog > div { display: grid; gap: 16px; padding: 24px; }
+dialog.dialog header { display: grid; gap: 4px; }
+dialog.dialog header h2 { margin: 0; font-size: 18px; font-weight: 600; }
+dialog.dialog header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+dialog.dialog footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.tabs { display: grid; gap: 12px; }
+.tabs > [role="tablist"] {
+  display: inline-flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; overflow-x: auto;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+.tabs [role="tab"] {
+  padding: 6px 12px; border: 0; border-radius: calc(var(--radius) - 4px); background: transparent;
+  color: var(--text-muted); font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+}
+.tabs [role="tab"][aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.tabs [role="tabpanel"][hidden] { display: none; }
+
+.accordion > details { border-bottom: 1px solid var(--border); }
+.accordion > details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 0; font-weight: 500; list-style: none; cursor: pointer;
+}
+.accordion > details > summary::-webkit-details-marker { display: none; }
+.accordion > details > summary::after { content: "+"; color: var(--text-muted); font-size: 18px; line-height: 1; }
+.accordion > details[open] > summary::after { content: "\2212"; }
+.accordion > details > :not(summary) { margin: 0 0 14px; color: var(--text-muted); }
+
+.toaster {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column-reverse; gap: 8px;
+  width: min(360px, calc(100vw - 32px)); pointer-events: none;
+}
+.toaster .toast { pointer-events: auto; transition: opacity 200ms ease, transform 200ms ease; }
+.toaster .toast[aria-hidden="true"] { opacity: 0; transform: translateY(8px); }
+.toaster .toast-content {
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); font-size: 13px;
+}
+.toaster .toast-content h2 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.toaster .toast-content p { margin: 0; color: var(--text-muted); }
+
+/* skipUI building blocks. */
+.skip-table-search { max-width: 320px; margin-bottom: 12px; }
+.skip-table-wrap { overflow-x: auto; }
+table.shell-table th[data-sort] { cursor: pointer; user-select: none; }
+table.shell-table th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 9px; }
+table.shell-table th[aria-sort="descending"]::after { content: " \25BC"; font-size: 9px; }
+table.shell-table td.skip-table-empty { color: var(--text-muted); text-align: center; padding: 24px 0; }
+.skip-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--text-muted); }
+.toaster .toast[data-type="success"] .toast-content { border-left: 3px solid var(--success); }
+.toaster .toast[data-type="error"] .toast-content { border-left: 3px solid var(--danger); }
+
+</style>
+<script>
+/* Skip artifact shell — fixed helpers served beside every artifact. */
+(function () {
+  "use strict";
+
+  var fmt = {
+    num: function (v, opts) { return new Intl.NumberFormat("pt-BR", opts || {}).format(v); },
+    brl: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v); },
+    pct: function (v) { return new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 }).format(v); },
+    compact: function (v) { return new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 1 }).format(v); },
+    brlCompact: function (v) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(v); }
+  };
+
+  // axisLabels formats the five y-axis ticks in the unit the chart declared
+  // (percent, BRL or plain numbers), compact so long values never clip, with
+  // the fewest decimals that still print every tick exactly (1,5 mi, not 2 mi).
+  function axisLabels(format, ticks) {
+    function at(digits) {
+      var opts = { notation: "compact", maximumFractionDigits: digits };
+      if (format === "pct") opts = { style: "percent", maximumFractionDigits: digits };
+      else if (format === "brl") opts = { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: digits };
+      var nf = new Intl.NumberFormat("pt-BR", opts);
+      return ticks.map(function (t) { return nf.format(t); });
+    }
+    for (var digits = 0; digits < 2; digits++) {
+      if (at(digits).join("|") === at(digits + 1).join("|")) return at(digits);
+    }
+    return at(2);
+  }
+
+  // yAxisPad formats the ticks and measures the left padding they need from
+  // the longest one; drawYAxis then draws the grid and the labels.
+  function yAxisPad(format, max) {
+    var labels = axisLabels(format, [0, max / 4, max / 2, (max * 3) / 4, max]);
+    var longest = labels.reduce(function (m, l) { return Math.max(m, l.length); }, 0);
+    return { labels: labels, padL: Math.max(40, Math.round(longest * 6.2) + 14) };
+  }
+  function drawYAxis(svg, axis, W, padR, padT, plotH) {
+    for (var g = 0; g <= 4; g++) {
+      var gy = padT + plotH - (plotH * g) / 4;
+      svg.appendChild(svgEl("line", { x1: axis.padL, y1: gy, x2: W - padR, y2: gy, stroke: "currentColor", "stroke-opacity": 0.08 }));
+      var lbl = svgEl("text", { x: axis.padL - 8, y: gy + 4, "text-anchor": "end", "font-size": 10, fill: mutedColor() });
+      lbl.textContent = axis.labels[g];
+      svg.appendChild(lbl);
+    }
+  }
+
+  // xLabelStep: show every k-th category label so labels never overlap, and
+  // always the last one (counted back from the end).
+  function xLabelStep(labels, step) {
+    var longest = labels.reduce(function (m, l) { return Math.max(m, String(l).length); }, 0);
+    return Math.max(1, Math.ceil((longest * 6.4 + 8) / Math.max(step, 1)));
+  }
+  function drawXLabel(svg, text, x, y, W, edgeGuard) {
+    var anchor = "middle";
+    var half = String(text).length * 3.2;
+    if (edgeGuard && x - half < 4) anchor = "start";
+    if (edgeGuard && x + half > W - 4) anchor = "end";
+    var tx = svgEl("text", { x: x, y: y, "text-anchor": anchor, "font-size": 11, fill: mutedColor() });
+    tx.textContent = text;
+    svg.appendChild(tx);
+  }
+  // categoryLines fits a bar's category name in its slot: one line, two lines
+  // split at a space, or cut with "…". A bar without its name can't be read, so
+  // categories are never skipped; null when the slot is too narrow for that.
+  function categoryLines(text, slot) {
+    var fit = Math.floor((slot - 6) / 6.4);
+    var s = String(text);
+    if (fit < 4) return null;
+    if (s.length <= fit) return [s];
+    var cut = function (t) { return t.length <= fit ? t : t.slice(0, fit - 1).trimEnd() + "…"; };
+    var best = -1;
+    for (var i = 0; i < s.length; i++) {
+      if (s[i] === " " && (best < 0 || Math.abs(s.length / 2 - i) < Math.abs(s.length / 2 - best))) best = i;
+    }
+    if (best < 0) return [cut(s)];
+    return [cut(s.slice(0, best)), cut(s.slice(best + 1))];
+  }
+  function legend(el, items) {
+    var box = document.createElement("div");
+    box.className = "chart-legend";
+    items.forEach(function (it) {
+      var row = document.createElement("span");
+      var dot = document.createElement("i");
+      dot.style.background = it.color;
+      row.appendChild(dot);
+      row.appendChild(document.createTextNode((it.label || "") + (it.value ? " " : "")));
+      if (it.value) {
+        var v = document.createElement("b");
+        v.textContent = it.value;
+        row.appendChild(v);
+      }
+      box.appendChild(row);
+    });
+    resolve(el).appendChild(box);
+  }
+  var seriesPalette = ["#1baf7a", "#eda100", "#e34948", "#4a3aa7", "#e87ba4", "#0ea5b7"];
+
+  // format accepts a function OR one of the fmt names ("num" | "brl" | "pct").
+  // A page's function may return nothing or throw: the chart prints its
+  // number instead of taking the rest of the page script down with it.
+  function coerceFormat(spec) {
+    if (typeof spec === "function") {
+      return function (v) {
+        try {
+          var out = spec(v);
+          return out == null ? "" : String(out);
+        } catch (e) {
+          return fmt.num(v);
+        }
+      };
+    }
+    if (typeof spec === "string" && fmt[spec]) return fmt[spec];
+    return function (v) { return fmt.num(v); };
+  }
+
+  function accent() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2563eb";
+  }
+  function mutedColor() {
+    return getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim() || "#5b6472";
+  }
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function frame(el, w, h) {
+    var svg = svgEl("svg", { viewBox: "0 0 " + w + " " + h, role: "img" });
+    el = resolve(el);
+    el.innerHTML = "";
+    el.appendChild(svg);
+    return svg;
+  }
+
+  // maxOf guards the axis scale: empty values would give -Infinity (truthy,
+  // so "|| 1" can't catch it) and a non-positive max would flip the chart.
+  // finite reads a chart value as a number, 0 when it is not one (NaN,
+  // Infinity, a stray string), so one bad value cannot blank the axis.
+  function finite(v) {
+    var n = +v;
+    return isFinite(n) ? n : 0;
+  }
+
+  function maxOf(values) {
+    var m = values.length ? Math.max.apply(null, values.map(finite)) : 0;
+    return m > 0 ? m : 1;
+  }
+
+  // labelsFor pads or trims the category names to the n points drawn: pages
+  // pass labels and values of different lengths, and one throw here loses
+  // every section the page renders after the chart.
+  function labelsFor(cfg, n) {
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(cfg.labels && cfg.labels[i] != null ? String(cfg.labels[i]) : "");
+    return out;
+  }
+
+  // niceMax rounds the scale up so the four grid steps land on round values
+  // (1, 1.5, 2, 2.5, 3, 4, 5, 6 or 8 × 10^k) and the tick labels read exactly.
+  function niceMax(max) {
+    var raw = max / 4;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var res = raw / mag;
+    var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = steps.filter(function (s) { return s >= res - 1e-9; })[0];
+    return nice * mag * 4;
+  }
+
+  // bar(el, {labels:[], values:[], color?, format?}) — vertical bar chart.
+  function bar(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 12;
+    var max = niceMax(maxOf(cfg.values));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = cfg.values.length;
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR;
+    var step = plotW / n, bw = Math.min(step * 0.62, 64);
+    var names = labels.map(function (l) { return categoryLines(l, step); });
+    var named = names.every(Boolean);
+    if (named && names.some(function (l) { return l.length > 1; })) padB = 42;
+    var plotH = H - padT - padB;
+    var color = cfg.color || accent();
+    var f = coerceFormat(cfg.format);
+    var every = xLabelStep(labels, step);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    cfg.values.forEach(function (v, i) {
+      var bh = Math.max(0, (finite(v) / max) * plotH);
+      var x = axis.padL + i * step + (step - bw) / 2;
+      var y = padT + plotH - bh;
+      var r = svgEl("rect", { x: x, y: y, width: bw, height: bh, rx: 4, fill: (cfg.colors && cfg.colors[i]) || color });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + f(v);
+      r.appendChild(t);
+      svg.appendChild(r);
+      if (named) {
+        names[i].forEach(function (text, li) {
+          drawXLabel(svg, text, x + bw / 2, padT + plotH + 18 + li * 13, W, false);
+        });
+      } else if ((n - 1 - i) % every === 0) {
+        drawXLabel(svg, labels[i], x + bw / 2, H - 10, W, false);
+      }
+    });
+  }
+
+  // line(el, {labels:[], values:[] | series:[{label, values, color?}], color?, format?})
+  // — one line, or several series on one scale with a legend under the chart.
+  function line(el, cfg) {
+    var W = 640, H = 280, padB = 30, padT = 12, padR = 16;
+    var series = cfg.series && cfg.series.length
+      ? cfg.series
+      : [{ label: "", values: cfg.values || [], color: cfg.color }];
+    var all = [];
+    series.forEach(function (s) { all = all.concat(s.values || []); });
+    var max = niceMax(maxOf(all));
+    var axis = yAxisPad(cfg.format, max);
+    var svg = frame(el, W, H);
+    var n = series.reduce(function (m, s) { return Math.max(m, (s.values || []).length); }, 0);
+    var labels = labelsFor(cfg, n);
+    var plotW = W - axis.padL - padR, plotH = H - padT - padB;
+    var f = coerceFormat(cfg.format);
+    drawYAxis(svg, axis, W, padR, padT, plotH);
+    var xs = labels.map(function (_, i) { return axis.padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)); });
+    var every = xLabelStep(labels, n > 1 ? plotW / (n - 1) : plotW);
+    labels.forEach(function (label, i) {
+      if ((n - 1 - i) % every === 0) drawXLabel(svg, label, xs[i], H - 10, W, true);
+    });
+    var colors = series.map(function (s, si) {
+      return s.color || (si === 0 ? (cfg.color || accent()) : seriesPalette[(si - 1) % seriesPalette.length]);
+    });
+    series.forEach(function (s, si) {
+      var color = colors[si];
+      var pts = (s.values || []).map(function (v, i) { return [xs[i], padT + plotH - (finite(v) / max) * plotH]; });
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round" }));
+      pts.forEach(function (p, i) {
+        var c = svgEl("circle", { cx: p[0], cy: p[1], r: 3.5, fill: color });
+        var t = svgEl("title", {});
+        t.textContent = (s.label ? s.label + " · " : "") + labels[i] + ": " + f(s.values[i]);
+        c.appendChild(t);
+        svg.appendChild(c);
+      });
+    });
+    if (series.length > 1) {
+      legend(el, series.map(function (s, si) { return { label: s.label, color: colors[si] }; }));
+    }
+  }
+
+  // donut(el, {labels:[], values:[], colors?, format?, center?, centerLabel?, legend?})
+  // — donut with a short total in the centre (compact, in the declared unit)
+  // and, with legend: true, the labels and shares listed under it.
+  function donut(el, cfg) {
+    var W = 320, H = 280, cx = W / 2, cy = H / 2, R = 92, r = 58;
+    var svg = frame(el, W, H);
+    // At 100% of a wide container the donut outgrows the height pages give
+    // the box and spills over the next section: keep it at its own size.
+    svg.style.maxWidth = W + "px";
+    svg.style.margin = "0 auto";
+    var values = cfg.values.map(finite);
+    var labels = labelsFor(cfg, values.length);
+    var sum = values.reduce(function (a, b) { return a + b; }, 0);
+    var total = sum || 1;
+    var palette = cfg.colors || [accent()].concat(seriesPalette);
+    // The hover keeps the full value; the centre has room for a short one.
+    var full = coerceFormat(cfg.format);
+    var short = typeof cfg.format === "function" ? full : cfg.format === "brl" ? fmt.brlCompact : fmt.compact;
+    var a0 = -Math.PI / 2;
+    values.forEach(function (v, i) {
+      var a1 = a0 + (v / total) * Math.PI * 2;
+      var large = a1 - a0 > Math.PI ? 1 : 0;
+      var p = ["M", cx + R * Math.cos(a0), cy + R * Math.sin(a0),
+        "A", R, R, 0, large, 1, cx + R * Math.cos(a1), cy + R * Math.sin(a1),
+        "L", cx + r * Math.cos(a1), cy + r * Math.sin(a1),
+        "A", r, r, 0, large, 0, cx + r * Math.cos(a0), cy + r * Math.sin(a0), "Z"].join(" ");
+      var path = svgEl("path", { d: p, fill: palette[i % palette.length] });
+      var t = svgEl("title", {});
+      t.textContent = labels[i] + ": " + full(v) + " (" + fmt.pct(v / total) + ")";
+      path.appendChild(t);
+      svg.appendChild(path);
+      a0 = a1;
+    });
+    // A share chart has no total worth printing: without its own centre text
+    // the caption alone takes the middle.
+    var text = cfg.center != null ? String(cfg.center) : (cfg.format === "pct" ? "" : short(sum));
+    if (text) {
+      var size = text.length > 9 ? 14 : text.length > 7 ? 17 : 20;
+      var center = svgEl("text", { x: cx, y: cfg.centerLabel ? cy + 1 : cy + 6, "text-anchor": "middle", "font-size": size, "font-weight": 650, fill: "currentColor" });
+      center.textContent = text;
+      svg.appendChild(center);
+    }
+    if (cfg.centerLabel) {
+      var cap = svgEl("text", { x: cx, y: text ? cy + 19 : cy + 5, "text-anchor": "middle", "font-size": 11, fill: mutedColor() });
+      cap.textContent = cfg.centerLabel;
+      svg.appendChild(cap);
+    }
+    if (cfg.legend) {
+      legend(el, labels.map(function (label, i) {
+        return { label: label, color: palette[i % palette.length], value: fmt.pct(values[i] / total) };
+      }));
+    }
+  }
+
+  // ---- Page building blocks: what dashboards and small systems kept
+  // re-implementing — a searchable sortable table, a KPI row, tabs, toasts,
+  // dialogs, saved state and mock data. Every call is opt-in, so a page that
+  // brings its own versions keeps them.
+
+  function resolve(target) {
+    return typeof target === "string" ? document.querySelector(target) : target;
+  }
+
+  function node(tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function isNumberColumn(col) {
+    return col.align === "right" || col.format === "num" || col.format === "brl" || col.format === "pct";
+  }
+
+  function cellText(col, row) {
+    var value = row[col.key];
+    if (value == null) return "";
+    return col.format ? coerceFormat(col.format)(value) : String(value);
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") return a - b;
+    return String(a == null ? "" : a).localeCompare(String(b == null ? "" : b), "pt-BR", { numeric: true });
+  }
+
+  // table(el, {columns, rows, search?, pageSize?, empty?, onRowClick?}) — a
+  // table.shell-table with sortable headers, an optional search box and
+  // pager. A column is {key, label, format?, align?, sortable? (true),
+  // render?(value, row) returning a Node (data set as text); a returned string
+  // is written with innerHTML, so only for fixed markup with no data}. Plain
+  // values are always set as text.
+  // Returns {setRows, rows}.
+  function table(target, cfg) {
+    var root = resolve(target);
+    var cols = cfg.columns || [];
+    var pageSize = cfg.pageSize || 0;
+    var state = { rows: (cfg.rows || []).slice(), query: "", key: null, dir: 1, page: 0 };
+    root.innerHTML = "";
+    if (cfg.search) {
+      var search = node("input", "input skip-table-search");
+      search.type = "search";
+      search.placeholder = typeof cfg.search === "string" ? cfg.search : "Buscar…";
+      search.setAttribute("aria-label", search.placeholder);
+      search.addEventListener("input", function () {
+        state.query = search.value.trim().toLowerCase();
+        state.page = 0;
+        draw();
+      });
+      root.appendChild(search);
+    }
+    var tableEl = node("table", "shell-table");
+    var headRow = node("tr");
+    var heads = cols.map(function (col) {
+      var th = node("th", isNumberColumn(col) ? "num" : "", col.label == null ? col.key : col.label);
+      th.scope = "col";
+      if (col.sortable !== false) {
+        var toggle = function () {
+          state.dir = state.key === col.key ? -state.dir : 1;
+          state.key = col.key;
+          draw();
+        };
+        th.setAttribute("data-sort", col.key);
+        th.tabIndex = 0;
+        th.addEventListener("click", toggle);
+        th.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      }
+      headRow.appendChild(th);
+      return th;
+    });
+    var thead = node("thead");
+    var tbody = node("tbody");
+    var wrap = node("div", "skip-table-wrap");
+    var pager = node("div", "skip-pager");
+    thead.appendChild(headRow);
+    tableEl.appendChild(thead);
+    tableEl.appendChild(tbody);
+    wrap.appendChild(tableEl);
+    root.appendChild(wrap);
+    if (pageSize) root.appendChild(pager);
+
+    function visibleRows() {
+      var rows = state.rows;
+      if (state.query) {
+        rows = rows.filter(function (row) {
+          return cols.some(function (col) { return cellText(col, row).toLowerCase().indexOf(state.query) >= 0; });
+        });
+      }
+      if (state.key) {
+        var key = state.key, dir = state.dir;
+        rows = rows.slice().sort(function (a, b) { return dir * compareValues(a[key], b[key]); });
+      }
+      return rows;
+    }
+
+    function drawRow(row) {
+      var tr = node("tr");
+      cols.forEach(function (col) {
+        var td = node("td", isNumberColumn(col) ? "num" : "");
+        if (!col.render) {
+          td.textContent = cellText(col, row);
         } else {
-          var parts = host.split('.')
-          if (
-            parts.length > 1 &&
-            parts[0] !== 'localhost' &&
-            parts[0] !== 'goskip' &&
-            parts[0] !== 'appserver'
-          ) {
-            context = 'production'
-            project = parts[0]
+          var content = col.render(row[col.key], row);
+          if (content instanceof Node) td.appendChild(content);
+          else td.innerHTML = content == null ? "" : String(content);
+        }
+        tr.appendChild(td);
+      });
+      // The row stays a row (no role) and takes focus, so a keyboard reaches
+      // the same action; keys pressed on a control inside a cell are its own.
+      if (cfg.onRowClick) {
+        tr.style.cursor = "pointer";
+        tr.tabIndex = 0;
+        tr.addEventListener("click", function () { cfg.onRowClick(row); });
+        tr.addEventListener("keydown", function (e) {
+          if (e.target !== tr || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault();
+          cfg.onRowClick(row);
+        });
+      }
+      return tr;
+    }
+
+    function pagerButton(label, disabled, step) {
+      var button = node("button", "btn", label);
+      button.type = "button";
+      button.setAttribute("data-variant", "outline");
+      button.setAttribute("data-size", "sm");
+      button.disabled = disabled;
+      button.addEventListener("click", function () { state.page += step; draw(); });
+      return button;
+    }
+
+    function draw() {
+      var rows = visibleRows();
+      heads.forEach(function (th, i) {
+        if (cols[i].key === state.key) th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      });
+      var pages = pageSize ? Math.max(1, Math.ceil(rows.length / pageSize)) : 1;
+      state.page = Math.min(state.page, pages - 1);
+      var shown = pageSize ? rows.slice(state.page * pageSize, (state.page + 1) * pageSize) : rows;
+      tbody.innerHTML = "";
+      if (!shown.length) {
+        var empty = node("td", "skip-table-empty", cfg.empty || "Nenhum registro encontrado.");
+        empty.colSpan = cols.length;
+        tbody.appendChild(node("tr")).appendChild(empty);
+      }
+      shown.forEach(function (row) { tbody.appendChild(drawRow(row)); });
+      if (!pageSize) return;
+      pager.innerHTML = "";
+      var from = rows.length ? state.page * pageSize + 1 : 0;
+      pager.appendChild(node("span", "", from + "–" + Math.min(rows.length, (state.page + 1) * pageSize) + " de " + rows.length));
+      var nav = node("div", "row gap-2");
+      nav.appendChild(pagerButton("Anterior", state.page === 0, -1));
+      nav.appendChild(pagerButton("Próxima", state.page >= pages - 1, 1));
+      pager.appendChild(nav);
+    }
+
+    draw();
+    return {
+      setRows: function (rows) { state.rows = rows.slice(); draw(); },
+      rows: visibleRows
+    };
+  }
+
+  // kpis(el, [{label, value, format?, delta?, hint?}]) — KPI cards in a
+  // responsive grid; delta is a fraction (0.12 renders as ▲ 12%).
+  function kpis(target, items) {
+    var root = resolve(target);
+    root.innerHTML = "";
+    root.classList.add("shell-grid");
+    items.forEach(function (item) {
+      var card = node("div", "panel kpi");
+      card.appendChild(node("span", "kpi-label", item.label));
+      // Large money values go compact ("R$ 27,5 mi"): the full amount does
+      // not fit a KPI card at four per row.
+      var kpiFormat = item.format === "brl" && Math.abs(item.value) >= 1e6 ? fmt.brlCompact : (item.format ? coerceFormat(item.format) : null);
+      card.appendChild(node("span", "kpi-value", kpiFormat ? kpiFormat(item.value) : String(item.value)));
+      if (typeof item.delta === "number") {
+        var up = item.delta >= 0;
+        card.appendChild(node("span", "kpi-delta " + (up ? "up" : "down"), (up ? "▲ " : "▼ ") + fmt.pct(Math.abs(item.delta))));
+      }
+      if (item.hint) card.appendChild(node("span", "kpi-label", item.hint));
+      root.appendChild(card);
+    });
+  }
+
+  // badge(text, variant?) — a .badge node for table cells and lists;
+  // variant is "secondary" | "outline" | "destructive" (default: primary).
+  function badge(text, variant) {
+    var el = node("span", "badge", text);
+    if (variant) el.setAttribute("data-variant", variant);
+    return el;
+  }
+
+  // tabs(el) — wires one .tabs block: [role=tab] buttons inside
+  // [role=tablist], each with aria-controls naming its [role=tabpanel].
+  function tabs(target) {
+    var root = resolve(target);
+    var buttons = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(chosen) {
+      buttons.forEach(function (b) {
+        var on = b === chosen;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(b.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+    }
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () { select(b); });
+      b.addEventListener("keydown", function (e) {
+        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        var next = buttons[(i + step + buttons.length) % buttons.length];
+        next.focus();
+        select(next);
+      });
+    });
+    select(buttons.filter(function (b) { return b.getAttribute("aria-selected") === "true"; })[0] || buttons[0]);
+  }
+
+  // toast(message, {type?: "success" | "error", title?, duration?}) — a
+  // .toast in a shared .toaster at the bottom of the page.
+  function toast(message, opts) {
+    opts = opts || {};
+    var toaster = document.querySelector(".toaster") || document.body.appendChild(node("div", "toaster"));
+    var item = node("div", "toast");
+    item.setAttribute("role", opts.type === "error" ? "alert" : "status");
+    item.setAttribute("aria-hidden", "true");
+    if (opts.type) item.setAttribute("data-type", opts.type);
+    var content = node("div", "toast-content");
+    var section = node("section");
+    if (opts.title) section.appendChild(node("h2", "", opts.title));
+    section.appendChild(node("p", "", message));
+    content.appendChild(section);
+    item.appendChild(content);
+    toaster.appendChild(item);
+    requestAnimationFrame(function () { item.setAttribute("aria-hidden", "false"); });
+    setTimeout(function () {
+      item.setAttribute("aria-hidden", "true");
+      setTimeout(function () { item.remove(); }, 400);
+    }, opts.duration || 3000);
+  }
+
+  // Dialogs are native <dialog class="dialog">: a [data-dialog-open="id"]
+  // anywhere opens one, a [data-dialog-close] inside closes it, and a click on
+  // its backdrop closes it too. Plain dialog.showModal()/close() still work.
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    if (!(target instanceof Element)) return;
+    var opener = target.closest("[data-dialog-open]");
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute("data-dialog-open"));
+      if (dialog && dialog.showModal && !dialog.open) dialog.showModal();
+      return;
+    }
+    var closer = target.closest("[data-dialog-close]");
+    if (closer && closer.closest("dialog")) {
+      closer.closest("dialog").close();
+      return;
+    }
+    if (target.tagName === "DIALOG" && target.classList.contains("dialog") && target.open) target.close();
+  });
+
+  // store(key, fallback) — JSON state in localStorage that never throws (a
+  // private window or a full quota falls back to memory): {get, set, update}.
+  function store(key, fallback) {
+    var memory;
+    // Set while the last write did not reach localStorage: what is stored
+    // there is older than memory until a write goes through again.
+    var unsaved = false;
+    var initial = function () { return fallback === undefined ? undefined : JSON.parse(JSON.stringify(fallback)); };
+    function get() {
+      if (!unsaved) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (raw != null) return JSON.parse(raw);
+        } catch (e) { /* storage unavailable: memory below */ }
+      }
+      return memory !== undefined ? memory : initial();
+    }
+    function set(value) {
+      memory = value;
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        unsaved = false;
+      } catch (e) {
+        unsaved = true;
+      }
+      return value;
+    }
+    return { get: get, set: set, update: function (fn) { return set(fn(get())); } };
+  }
+
+  // mock — seeded random data, so a page asks for 90 days of numbers in one
+  // line instead of writing them out; the same seed gives the same data.
+  var FIRST = ["Ana", "Bruno", "Carla", "Diego", "Eduarda", "Felipe", "Gabriela", "Henrique", "Isabela", "João",
+    "Larissa", "Marcos", "Natália", "Otávio", "Paula", "Rafael", "Sofia", "Thiago", "Vanessa", "Lucas"];
+  var LAST = ["Silva", "Santos", "Oliveira", "Souza", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Lima",
+    "Araújo", "Fernandes", "Carvalho", "Gomes", "Martins", "Rocha", "Ribeiro", "Barbosa"];
+  var INITIALS = "ABCDEFGHIJLMNOPRSTV".split("");
+  var CITIES = ["São Paulo, SP", "Rio de Janeiro, RJ", "Belo Horizonte, MG", "Curitiba, PR", "Porto Alegre, RS",
+    "Salvador, BA", "Recife, PE", "Fortaleza, CE", "Brasília, DF", "Goiânia, GO", "Campinas, SP", "Florianópolis, SC",
+    "Manaus, AM", "Belém, PA", "Vitória, ES", "Natal, RN"];
+
+  function createMock(seed) {
+    var state = seed >>> 0;
+    var names = 0;
+    function random() {
+      state = (state + 0x6d2b79f5) >>> 0;
+      var t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    function int(min, max) { return min + Math.floor(random() * (max - min + 1)); }
+    function pick(list) { return list[Math.floor(random() * list.length)]; }
+    var mock = {
+      seed: function (value) { state = value >>> 0; names = 0; return mock; },
+      random: random,
+      int: int,
+      float: function (min, max, decimals) {
+        var factor = Math.pow(10, decimals == null ? 2 : decimals);
+        return Math.round((min + random() * (max - min)) * factor) / factor;
+      },
+      pick: pick,
+      chance: function (p) { return random() < p; },
+      // There are 360 first/last pairs. A page that draws until the name is
+      // new (do { … } while (used.has(name))) froze the tab past them, so
+      // later draws widen the space: a second surname after 200 (6,480), a
+      // middle initial after 4,000.
+      name: function () {
+        names++;
+        var middle = names > 4000 ? pick(INITIALS) + ". " : "";
+        return pick(FIRST) + " " + middle + (names > 200 ? pick(LAST) + " " : "") + pick(LAST);
+      },
+      city: function () { return pick(CITIES); },
+      // series(n, {start, trend, noise, min, decimals}) — a walk: each value
+      // moves by trend (fraction per step) plus up to ±noise of itself.
+      series: function (n, opts) {
+        opts = opts || {};
+        var value = opts.start == null ? 100 : opts.start;
+        var factor = Math.pow(10, opts.decimals || 0);
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          out.push(Math.max(opts.min == null ? 0 : opts.min, Math.round(value * factor) / factor));
+          value = value * (1 + (opts.trend || 0)) * (1 + (random() * 2 - 1) * (opts.noise == null ? 0.08 : opts.noise));
+        }
+        return out;
+      },
+      // dates(n, {end?, step?: "day" | "week" | "month"}) — ISO dates
+      // (YYYY-MM-DD), oldest first, ending at end (default: today).
+      dates: function (n, opts) {
+        opts = opts || {};
+        var end = opts.end ? new Date(opts.end) : new Date();
+        var out = [];
+        for (var i = n - 1; i >= 0; i--) {
+          var d = new Date(end.getTime());
+          if (opts.step === "month") d.setMonth(d.getMonth() - i);
+          else d.setDate(d.getDate() - i * (opts.step === "week" ? 7 : 1));
+          out.push(d.toISOString().slice(0, 10));
+        }
+        return out;
+      },
+      // rows(n, spec) — n objects; each spec value is a function(i), a list
+      // to pick from, or a constant.
+      rows: function (n, spec) {
+        var out = [];
+        for (var i = 0; i < n; i++) {
+          var row = {};
+          for (var key in spec) {
+            var value = spec[key];
+            row[key] = typeof value === "function" ? value(i) : Array.isArray(value) ? pick(value) : value;
           }
+          out.push(row);
         }
+        return out;
+      }
+    };
+    return mock;
+  }
 
-        var contextEl = document.getElementById('error-context')
-        var titleEl = document.getElementById('error-title')
-        var descriptionEl = document.getElementById('error-description')
-        var description2El = document.getElementById('error-description-2')
-        var projectEl = document.getElementById('project-id')
-        var envLabel = document.getElementById('env-label')
-        var detailsBox = document.getElementById('details-box')
-        if (project) {
-          projectEl.textContent = project
-          detailsBox.style.display = 'block'
-        }
+  window.skipShell = { fmt: fmt };
+  window.skipChart = { bar: bar, line: line, donut: donut };
+  window.skipUI = { table: table, kpis: kpis, badge: badge, tabs: tabs, toast: toast };
+  window.skipStore = store;
+  window.skipMock = createMock(20261022);
+})();
 
-        if (context === 'preview') {
-          contextEl.textContent = 'Preview indisponível'
-          contextEl.className = 'tag tag-preview'
-          titleEl.textContent = 'A versão de preview ainda não está pronta.'
-          descriptionEl.textContent =
-            'Esse projeto ainda não possui build de desenvolvimento disponível. Gere um novo build no Builder para criar ou atualizar o preview.'
-          envLabel.textContent = 'Preview (desenvolvimento)'
-          return
-        }
+</script>
+<style>
+:root {
+--accent: #5b7f6a;
+--accent-text: #3f5f4d;
+--accent-contrast: #ffffff;
+--sand: #f4efe6;
+--sand-2: #ebe3d4;
+--graphite: #2f3336;
+--sage-soft: #e3ece6;
+--card-radius: 18px;
+}
+html, body { background: var(--sand); color: var(--graphite); }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; overflow-x: hidden; }
+* { box-sizing: border-box; }
+h1, h2, h3 { color: var(--graphite); }
+.app-shell { min-height: 100vh; display: block; }
+.sidebar { display: none; }
+.main-col { min-width: 0; padding: 16px 16px 120px; max-width: 1180px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+.brand-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-logo { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; overflow: hidden; flex-shrink: 0; }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.brand-name { font-weight: 700; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eyebrow-pill { display: inline-block; background: var(--sage-soft); color: var(--accent-text); padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.card-s { background: #fff; border: 1px solid #e4dccb; border-radius: var(--card-radius); padding: 18px; box-shadow: 0 1px 2px rgba(47,51,54,0.05); }
+.card-s h2, .card-s h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.sub { color: #5b6166; font-size: 0.85rem; margin: 0 0 12px; }
+.helper { color: #5b6166; font-size: 0.78rem; margin-top: 4px; }
+.err { color: #9b2c2c; font-size: 0.8rem; margin-top: 4px; min-height: 0; }
+.grid-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.kpi-val { font-size: 1.4rem; font-weight: 700; color: var(--accent-text); }
+.kpi-cap { font-size: 0.75rem; color: #5b6166; }
+.kpi-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6166; font-weight: 600; }
+.row-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee7d9; flex-wrap: wrap; }
+.row-line:last-child { border-bottom: none; }
+.muted { color: #5b6166; }
+.badge-s { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--sage-soft); color: var(--accent-text); }
+.badge-warn { background: #f6ecd2; color: #6b4f12; }
+.badge-red { background: #f7dede; color: #7a2424; }
+.badge-grey { background: #e7e7e5; color: #3b4045; }
+.badge-blue { background: #dfe8f3; color: #244a70; }
+.btn-s { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1px solid transparent; background: var(--accent); color: var(--accent-contrast); font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
+.btn-s:hover { filter: brightness(0.95); }
+.btn-s:focus-visible, .nav-item:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8fb39c; outline-offset: 2px; }
+.btn-out { background: #fff; color: var(--accent-text); border-color: #b9cbbf; }
+.btn-ghost { background: transparent; color: var(--accent-text); }
+.btn-danger { background: #9b2c2c; color: #fff; }
+.btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.82rem; }
+.btn-wa { background: #2e7d4f; color: #fff; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field label { font-size: 0.85rem; font-weight: 600; }
+.input-s, select.input-s, textarea.input-s { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbbfa6; border-radius: 12px; background: #fff; color: var(--graphite); font-size: 16px; font-family: inherit; }
+textarea.input-s { min-height: 100px; resize: vertical; }
+.chk { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.chk input { width: 20px; height: 20px; }
+.tabs-s { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid #e4dccb; margin-bottom: 14px; }
+.tab-s { min-height: 44px; padding: 10px 14px; background: none; border: none; border-bottom: 3px solid transparent; font-weight: 600; color: #5b6166; cursor: pointer; white-space: nowrap; }
+.tab-s[aria-selected="true"] { color: var(--accent-text); border-bottom-color: var(--accent); }
+.tbl-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.tbl th, .tbl td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eee7d9; vertical-align: middle; }
+.tbl th { font-size: 0.75rem; color: #5b6166; text-transform: uppercase; letter-spacing: 0.05em; }
+.bar-track { height: 10px; background: #e7e1d2; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.notice { background: #fdf6e3; border: 1px solid #ecd9a3; border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.notice.warn-strong { background: #f8ecd5; border-color: #d9a441; }
+.alert-top { position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: #f6ecd2; color: #4f3a0c; padding: 10px 14px; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #d9b96a; }
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #fff; border-top: 1px solid #e4dccb; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+.bottom-nav .nav-item { flex-direction: column; min-height: 44px; font-size: 0.7rem; padding: 4px 2px; border-radius: 12px; }
+.nav-item { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 12px; color: #4a5056; background: none; border: none; font: inherit; cursor: pointer; text-align: left; width: 100%; }
+.nav-item svg { width: 22px; height: 22px; flex-shrink: 0; }
+.nav-item[aria-current="page"] { background: var(--sage-soft); color: var(--accent-text); font-weight: 700; }
+.nav-item.more-active { color: var(--accent-text); font-weight: 700; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(47,51,54,0.35); z-index: 70; display: none; }
+.sheet-backdrop.open { display: block; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: var(--sand); border-radius: 22px 22px 0 0; padding: 14px 14px calc(18px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 0.25s ease; box-shadow: 0 -8px 24px rgba(0,0,0,0.12); }
+.sheet.open { transform: translateY(0); }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.sheet-item { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: #fff; margin-bottom: 8px; cursor: pointer; border: 1px solid #e4dccb; width: 100%; text-align: left; font: inherit; color: var(--graphite); min-height: 44px; }
+.sheet-item svg { width: 24px; height: 24px; color: var(--accent-text); flex-shrink: 0; }
+.dlg { border: none; border-radius: 18px; padding: 0; width: min(560px, 94vw); max-height: 90vh; background: #fff; color: var(--graphite); }
+.dlg::backdrop { background: rgba(47,51,54,0.4); }
+.dlg-in { padding: 20px; overflow-y: auto; max-height: 90vh; }
+.toast-s { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom)); background: var(--graphite); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; z-index: 90; max-width: 92vw; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-dow { font-size: 0.7rem; text-align: center; color: #5b6166; font-weight: 700; padding: 4px 0; }
+.cal-cell { min-height: 64px; background: #fff; border: 1px solid #e4dccb; border-radius: 10px; padding: 4px; cursor: pointer; text-align: left; font: inherit; color: var(--graphite); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cal-cell.other { opacity: 0.35; cursor: default; background: #f7f3ea; }
+.cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cal-cell.sel { background: var(--sage-soft); }
+.cal-num { font-size: 0.85rem; font-weight: 700; }
+.dots { display: flex; gap: 3px; flex-wrap: wrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.cal-free { font-size: 0.62rem; color: #4a5056; }
+.hero-card { background: linear-gradient(135deg, #e3ece6 0%, #f4efe6 100%); border-radius: var(--card-radius); padding: 20px; border: 1px solid #d3e0d7; }
+.hero-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: #4a5056; }
+.hero-val { font-size: 1.9rem; font-weight: 800; color: var(--accent-text); }
+.group-h { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6166; font-weight: 700; margin: 16px 0 8px; }
+.logo-prev { width: 96px; height: 96px; border-radius: 16px; background: #fff; border: 1px dashed #c4b89d; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.logo-prev img { max-width: 100%; max-height: 100%; }
+.hidden { display: none !important; }
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.auth-card { width: min(440px, 100%); }
+.link-s { background: none; border: none; color: var(--accent-text); text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.85rem; padding: 6px; min-height: 44px; }
+.hash-note { font-size: 0.72rem; color: #5b6166; }
+.days-table td { padding: 6px 4px; }
+.days-table input[type="time"], .days-table input[type="number"] { min-height: 40px; padding: 6px 8px; border: 1px solid #cbbfa6; border-radius: 10px; font-size: 16px; width: 100%; }
 
-        if (context === 'production') {
-          contextEl.textContent = 'Produção não publicada'
-          contextEl.className = 'tag tag-production'
-          titleEl.textContent = 'Esse app ainda não foi publicado.'
-          descriptionEl.textContent =
-            'A URL de produção só fica disponível após clicar em "Publicar" no Builder. Até lá, use a URL de preview para validar alterações.'
-          envLabel.textContent = 'Produção'
-          description2El.style.display = 'block'
-          return
-        }
+@media (min-width: 900px) {
+.app-shell { display: grid; grid-template-columns: 240px 1fr; }
+.sidebar { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; background: #fff; border-right: 1px solid #e4dccb; padding: 20px 14px; }
+.sidebar .side-brand { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+.sidebar .nav-item { justify-content: flex-start; font-size: 0.95rem; }
+.bottom-nav { display: none; }
+.main-col { padding: 28px 32px 48px; }
+.kpi-grid { grid-template-columns: repeat(4, 1fr); }
+.grid-cards.two { grid-template-columns: 1fr 1fr; }
+.grid-cards.three { grid-template-columns: repeat(3, 1fr); }
+.cal-cell { min-height: 92px; }
+.sheet-backdrop, .sheet { display: none !important; }
+.main-col.with-bottom { padding-bottom: 48px; }
+}
+@media (max-width: 899px) {
+.grid-cards.two, .grid-cards.three { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+.kpi-grid { grid-template-columns: 1fr; }
+}
+@media print {
+.bottom-nav, .sidebar, .sheet, .sheet-backdrop, .btn-s, .toast-s, .alert-top { display: none !important; }
+body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div id="alertTop" class="alert-top hidden" role="status"><span id="alertTopText"></span><button class="link-s" id="alertTopClose" type="button">Fechar aviso</button></div>
 
-        contextEl.textContent = 'Página não encontrada'
-        contextEl.className = 'tag tag-not-found'
-        titleEl.textContent = 'Não encontramos esse endereço.'
-        descriptionEl.textContent =
-          'Verifique se o endereço está correto. Se o problema persistir, acesse o Skip e tente novamente.'
-      })()
-    </script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7004b19d732d43b298810595cc4050b1","r":1,"spa":2}' crossorigin="anonymous"></script>
+<div id="authRoot" class="auth-wrap hidden">
+<div class="auth-card card-s">
+<div class="row-line" style="border:none;justify-content:flex-start;padding-top:0;">
+<div class="brand-logo" style="width:52px;height:52px;">CS</div>
+<div>
+<div class="brand-name" style="font-size:1.15rem;">Consultório Sereno</div>
+<div class="muted" style="font-size:0.85rem;">Gestão para terapeutas autônomos</div>
+</div>
+</div>
+<div id="loginBox">
+<h2 style="margin-top:10px;">Entrar</h2>
+<p class="sub">Use o e-mail e a senha cadastrados neste navegador.</p>
+<div class="field"><label for="loginEmail">E-mail</label><input class="input-s" id="loginEmail" type="email" autocomplete="email" placeholder="seu@email.com.br"><div class="err" id="loginEmailErr"></div></div>
+<div class="field"><label for="loginPass">Senha</label><input class="input-s" id="loginPass" type="password" autocomplete="current-password" placeholder="Sua senha"><div class="err" id="loginPassErr"></div></div>
+<div class="btn-row" style="margin-bottom:10px;">
+<button class="btn-s grow" id="btnLogin" type="button" style="flex:1;">Entrar</button>
+<button class="btn-s btn-out" id="btnToSignup" type="button" style="flex:1;">Criar conta</button>
+</div>
+<button class="link-s" id="btnProblems" type="button">Problemas para entrar?</button>
+<div id="problemsPanel" class="hidden" style="margin-top:10px;">
+<div class="card-s" style="background:#faf7f0;">
+<h3>Contas neste navegador</h3>
+<p class="sub" id="problemsCount"></p>
+<div id="problemsList"></div>
+<div class="btn-row" style="margin-top:10px;">
+<button class="btn-s btn-out btn-sm" id="btnProblemsCreate" type="button">Criar conta</button>
+<button class="btn-s btn-ghost btn-sm" id="btnShowKeys" type="button">Ver chaves armazenadas</button>
+</div>
+<div id="keysList" class="hash-note hidden" style="margin-top:8px;"></div>
+</div>
+</div>
+<div class="row-line" style="border:none;justify-content:center;"><button class="link-s" id="btnLoadExampleAuth" type="button">Carregar dados de exemplo</button></div>
+</div>
+<div id="signupBox" class="hidden">
+<h2 style="margin-top:10px;">Criar conta</h2>
+<p class="sub">Seus dados ficam neste navegador. Nenhuma informação é enviada a servidores.</p>
+<div class="field"><label for="suName">Nome completo</label><input class="input-s" id="suName" type="text" autocomplete="name" placeholder="Ex.: Ana Beatriz Lemos"><div class="err" id="suNameErr"></div></div>
+<div class="field"><label for="suEmail">E-mail</label><input class="input-s" id="suEmail" type="email" autocomplete="email" placeholder="ana@email.com.br"><div class="err" id="suEmailErr"></div></div>
+<div class="field"><label for="suPass">Senha</label><input class="input-s" id="suPass" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"><div class="helper">Use pelo menos 6 caracteres.</div><div class="err" id="suPassErr"></div></div>
+<div class="field"><label for="suCity">Cidade</label><input class="input-s" id="suCity" type="text" autocomplete="address-level2" placeholder="Ex.: Curitiba/PR"><div class="err" id="suCityErr"></div></div>
+<div class="field"><label class="chk"><input type="checkbox" id="suTerms"> Li e aceito os termos de uso e a política de privacidade.</label><div class="err" id="suTermsErr"></div></div>
+<div class="btn-row">
+<button class="btn-s" id="btnSignup" type="button" style="flex:1;">Criar conta</button>
+<button class="btn-s btn-out" id="btnToLogin" type="button" style="flex:1;">Já tenho conta</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="appRoot" class="app-shell hidden">
+<aside class="sidebar" aria-label="Menu principal">
+<div class="side-brand">
+<div class="brand-logo" id="sideLogo">CS</div>
+<div style="min-width:0;"><div class="brand-name" id="sideName">Consultório Sereno</div><div class="muted" style="font-size:0.75rem;">Gestão clínica</div></div>
+</div>
+<nav id="sideNav" style="display:flex;flex-direction:column;gap:4px;"></nav>
+</aside>
+<main class="main-col" id="mainCol">
+<div id="mainHeader" class="topbar"></div>
+<div id="screen"></div>
+<footer class="shell-footer muted" style="margin-top:28px;font-size:0.78rem;text-align:center;">Consultório Sereno · seus dados ficam guardados neste navegador · faça backup com regularidade.</footer>
+</main>
+</div>
+
+<nav class="bottom-nav hidden" id="bottomNav" aria-label="Navegação inferior"></nav>
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="Mais opções">
+<div class="sheet-head"><strong>Mais</strong><button class="btn-s btn-out btn-sm" id="sheetClose" type="button" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fechar</button></div>
+<div id="sheetItems"></div>
+</div>
+
+<dialog class="dlg" id="genDialog"><div class="dlg-in" id="genDialogBody"></div></dialog>
+<div id="toastHost"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== helpers ===== */
+var PREFIX = "sereno_v1_";
+var $ = function(id){ return document.getElementById(id); };
+var uid = function(p){ return (p||"id") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); };
+var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
+var pad = function(n){ return (n<10?"0":"") + n; };
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+var DIAS_CURTO = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+var DIAS_CFG = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+var FASES = {primeiro_contato:"Primeiro contato", em_acompanhamento:"Em acompanhamento", manutencao:"Manutenção", encerrado:"Encerrado"};
+var STATUS_SESSAO = {agendada:"Agendada", realizada:"Realizada", faltou:"Faltou", cancelada:"Cancelada"};
+var STATUS_COB = {pendente:"Pendente", paga:"Paga", vencida:"Vencida", cancelada:"Cancelada"};
+var FORMAS = {pix:"Pix", dinheiro:"Dinheiro", cartao:"Cartão", transferencia:"Transferência", outro:"Outro"};
+var MSG_PADRAO = "Olá {paciente}, tudo bem? Passando para confirmar sua consulta em {data} às {hora} com {terapeuta}. Qualquer dúvida, é só responder esta mensagem.";
+
+function fmtBRL(c){
+  c = Math.round(Number(c)||0);
+  var neg = c<0; c = Math.abs(c);
+  var reais = Math.floor(c/100), cent = c%100;
+  var s = String(reais).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg?"-":"") + "R$ " + s + "," + pad(cent);
+}
+function parseMoney(str){
+  var s = String(str||"").replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",",".");
+  var n = parseFloat(s);
+  if(isNaN(n)) return null;
+  return Math.round(n*100);
+}
+function isoToDate(iso){ return new Date(iso); }
+function fmtDate(iso){ var d=new Date(iso); return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear(); }
+function fmtTime(iso){ var d=new Date(iso); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+function fmtDateLong(d){ return d.getDate()+" de "+MESES[d.getMonth()]+" de "+d.getFullYear()+", "+DIAS[d.getDay()]; }
+function startOfDay(d){ var x=new Date(d); x.setHours(0,0,0,0); return x; }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate(); }
+function toLocalInput(iso){ var d=new Date(iso); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes()); }
+function fromLocalInput(v){ return new Date(v).toISOString(); }
+function hashPass(s){
+  var h1=5381, h2=52711;
+  for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); h1=((h1*33)^c)>>>0; h2=((h2*31)+c*7)>>>0; }
+  return "h1" + h1.toString(36) + "x" + h2.toString(36) + "n" + s.length;
+}
+function maskEmail(e){
+  var p = String(e).split("@"); var u=p[0]||""; var show=Math.min(3,u.length);
+  return u.slice(0,show) + "****@" + (p[1]||"");
+}
+function normalizePhone(raw){
+  var d = String(raw||"").replace(/\D/g,"");
+  if(d.length===10||d.length===11) return "55"+d;
+  if((d.length===12||d.length===13) && d.indexOf("55")===0) return d;
+  return null;
+}
+function toast(msg, type){
+  if(window.skipUI && window.skipUI.toast){ try{ window.skipUI.toast(msg,{type:type||undefined}); }catch(e){} return; }
+  var h=$("toastHost"); var t=document.createElement("div"); t.className="toast-s"; t.textContent=msg; h.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3000);
+}
+function h(tag, attrs, html){
+  var n=document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==="class") n.className=attrs[k]; else if(k.indexOf("on")===0) n.addEventListener(k.slice(2), attrs[k]); else n.setAttribute(k, attrs[k]); }
+  if(html!=null) n.innerHTML=html;
+  return n;
+}
+var STORE_OK = true;
+var STORE_NOTE = false;
+function showStoreNote(){
+  if(STORE_NOTE) return; STORE_NOTE = true;
+  var a=$("alertTop"); $("alertTopText").textContent="Não foi possível gravar neste navegador. O app continua funcionando com os dados em memória.";
+  a.classList.remove("hidden");
+}
+$("alertTopClose").addEventListener("click", function(){ $("alertTop").classList.add("hidden"); });
+
+/* ===== storage ===== */
+var MEM = {};
+function safeGet(key, fallback){
+  try{
+    var v = window.localStorage.getItem(PREFIX+key);
+    if(v===null) return fallback;
+    return JSON.parse(v);
+  }catch(e){
+    if(MEM.hasOwnProperty(key)) return MEM[key];
+    return fallback;
+  }
+}
+function safeSet(key, value){
+  MEM[key] = value;
+  try{
+    window.localStorage.setItem(PREFIX+key, JSON.stringify(value));
+    return true;
+  }catch(e){
+    showStoreNote();
+    return false;
+  }
+}
+function safeRemove(key){
+  delete MEM[key];
+  try{ window.localStorage.removeItem(PREFIX+key); }catch(e){}
+}
+function listKeys(){
+  var out=[];
+  try{
+    for(var i=0;i<window.localStorage.length;i++){
+      var k=window.localStorage.key(i);
+      if(k && k.indexOf(PREFIX)===0) out.push(k);
+    }
+  }catch(e){}
+  if(!out.length) out = Object.keys(MEM).map(function(k){ return PREFIX+k; });
+  return out;
+}
+
+/* ===== data layer ===== */
+var DB = {
+  terapeutas: function(){ return safeGet("terapeutas", []); },
+  saveTerapeutas: function(l){ safeSet("terapeutas", l); },
+  pacientes: function(){ return safeGet("pacientes", []); },
+  savePacientes: function(l){ safeSet("pacientes", l); },
+  protocolos: function(){ return safeGet("protocolos", []); },
+  saveProtocolos: function(l){ safeSet("protocolos", l); },
+  pacotes: function(){ return safeGet("pacotes", []); },
+  savePacotes: function(l){ safeSet("pacotes", l); },
+  sessoes: function(){ return safeGet("sessoes", []); },
+  saveSessoes: function(l){ safeSet("sessoes", l); },
+  cobrancas: function(){ return safeGet("cobrancas", []); },
+  saveCobrancas: function(l){ safeSet("cobrancas", l); },
+  dismiss: function(){ return safeGet("backup_dismiss_ate", null); },
+  saveDismiss: function(v){ safeSet("backup_dismiss_ate", v); }
+};
+var SESSION = { get: function(){ return safeGet("sessao", null); }, set: function(v){ safeSet("sessao", v); } };
+
+function currentTherapist(){
+  var s = SESSION.get(); if(!s) return null;
+  var list = DB.terapeutas();
+  for(var i=0;i<list.length;i++) if(list[i].id===s.terapeutaId) return list[i];
+  return null;
+}
+function saveTherapist(t){
+  var list = DB.terapeutas(); var found=false;
+  for(var i=0;i<list.length;i++) if(list[i].id===t.id){ list[i]=t; found=true; }
+  if(!found) list.push(t);
+  DB.saveTerapeutas(list);
+}
+function myId(){ var t=currentTherapist(); return t?t.id:null; }
+function myPacientes(){ var id=myId(); return DB.pacientes().filter(function(p){ return p.terapeutaId===id; }); }
+function myProtocolos(){ var id=myId(); return DB.protocolos().filter(function(p){ return p.terapeutaId===id; }); }
+function patientIdsSet(){ var s={}; myPacientes().forEach(function(p){ s[p.id]=true; }); return s; }
+function mySessoes(){ var s=patientIdsSet(); return DB.sessoes().filter(function(x){ return s[x.pacienteId]; }); }
+function myPacotes(){ var s=patientIdsSet(); return DB.pacotes().filter(function(x){ return s[x.pacienteId]; }); }
+function myCobrancas(){ var s=patientIdsSet(); return DB.cobrancas().filter(function(x){ return s[x.pacienteId]; }); }
+function findPaciente(id){ var l=myPacientes(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+function findProtocolo(id){ var l=myProtocolos(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+function findPacote(id){ var l=myPacotes(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+
+function saldoPacote(pac){
+  var usadas = mySessoes().filter(function(s){ return s.pacoteId===pac.id && s.status==="realizada"; }).length;
+  return Math.max(0, pac.totalSessoes - usadas);
+}
+function usadasPacote(pac){
+  return mySessoes().filter(function(s){ return s.pacoteId===pac.id && s.status==="realizada"; }).length;
+}
+function cobrancaStatusDerivado(c){
+  if(c.status==="pendente" && new Date(c.vencimento) < startOfDay(new Date())) return "vencida";
+  return c.status;
+}
+function telefoneValido(p){ return !!normalizePhone(p && p.telefone); }
+
+function waLink(numero, msg){ return "https://wa.me/" + numero + "?text=" + encodeURIComponent(msg); }
+function buildMsg(tpl, vars){
+  return String(tpl||MSG_PADRAO).replace(/\{(\w+)\}/g, function(m,k){ return vars[k]!=null?vars[k]:m; });
+}
+function sessionVars(s){
+  var t = currentTherapist(); var p = findPaciente(s.pacienteId); var pr = s.protocoloId? findProtocolo(s.protocoloId):null;
+  var ident = t && t.identidade ? t.identidade : {};
+  return {
+    paciente: p?p.nome.split(" ")[0]:"", terapeuta: t?t.nomeExibido||t.nome:"",
+    consultorio: ident.nomeConsultorio||"Consultório Sereno", data: fmtDate(s.dataHoraISO),
+    hora: fmtTime(s.dataHoraISO), protocolo: pr?pr.nome:"Atendimento", valor: fmtBRL(s.valorEmCentavos)
+  };
+}
+function sendConfirmation(s){
+  var p = findPaciente(s.pacienteId);
+  var num = p ? normalizePhone(p.telefone) : null;
+  if(!num){ toast("Cadastre o telefone do paciente com DDD para enviar a confirmação."); return; }
+  var t = currentTherapist();
+  var msg = buildMsg(t && t.modeloMensagemWhatsapp, sessionVars(s));
+  window.open(waLink(num,msg), "_blank", "noopener");
+}
+function sendNextAppointment(pac){
+  var num = normalizePhone(pac.telefone);
+  if(!num){ toast("Cadastre o telefone do paciente com DDD para enviar a confirmação."); return; }
+  var next = mySessoes().filter(function(s){ return s.pacienteId===pac.id && s.status==="agendada" && new Date(s.dataHoraISO)>=new Date(); }).sort(function(a,b){ return a.dataHoraISO<b.dataHoraISO?-1:1; })[0];
+  if(!next){ toast("Este paciente não tem agendamento futuro."); return; }
+  sendConfirmation(next);
+}
+
+/* ===== auth ===== */
+function accountsSummary(){ return DB.terapeutas(); }
+function loginWith(email, pass){
+  var list = DB.terapeutas(); var em = String(email||"").trim().toLowerCase();
+  var found=null;
+  for(var i=0;i<list.length;i++) if(list[i].email.toLowerCase()===em){ found=list[i]; break; }
+  if(!found) return {err:"email", msg:"E-mail não encontrado neste navegador. Confira o endereço ou crie uma conta."};
+  if(found.senhaHash !== hashPass(pass)) return {err:"senha", msg:"Senha incorreta."};
+  SESSION.set({terapeutaId:found.id, desde:new Date().toISOString()});
+  return {ok:true};
+}
+function clearErrs(ids){ ids.forEach(function(i){ $(i).textContent=""; }); }
+function setErr(id, msg){ $(id).textContent = msg||""; }
+
+function renderAuthProblems(){
+  var list = DB.terapeutas();
+  $("problemsCount").textContent = list.length ? (list.length+(list.length===1?" conta neste navegador.":" contas neste navegador.")) : "Nenhuma conta neste navegador.";
+  var box = $("problemsList"); box.innerHTML="";
+  if(!list.length){
+    box.innerHTML = '<p class="muted" style="font-size:0.85rem;">Crie uma conta para começar.</p>';
+    return;
+  }
+  list.forEach(function(t){
+    var n = DB.pacientes().filter(function(p){ return p.terapeutaId===t.id; }).length;
+    var row = h("div",{class:"row-line"},
+      '<div><strong>'+esc(t.nome)+'</strong><div class="muted" style="font-size:0.8rem;">'+esc(maskEmail(t.email))+' · '+n+(n===1?" paciente":" pacientes")+'</div></div>');
+    var b = h("button",{class:"btn-s btn-out btn-sm", type:"button"}, "Definir nova senha");
+    b.addEventListener("click", function(){ resetPassword(t); });
+    row.appendChild(b);
+    box.appendChild(row);
+  });
+}
+function resetPassword(t){
+  var d = $("genDialogBody");
+  d.innerHTML = '<h2>Definir nova senha</h2><p class="sub">Conta de '+esc(maskEmail(t.email))+'. Confirme para continuar.</p>'+
+    '<div class="field"><label for="rpNew">Nova senha</label><input class="input-s" id="rpNew" type="password" placeholder="Mínimo de 6 caracteres"><div class="err" id="rpErr"></div></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="rpCancel">Cancelar</button><button class="btn-s" type="button" id="rpOk">Confirmar nova senha</button></div>';
+  $("genDialog").showModal();
+  $("rpCancel").onclick = function(){ $("genDialog").close(); };
+  $("rpOk").onclick = function(){
+    var v = $("rpNew").value;
+    if(v.length<6){ $("rpErr").textContent="A senha precisa ter pelo menos 6 caracteres."; return; }
+    var list = DB.terapeutas(); list.forEach(function(x){ if(x.id===t.id) x.senhaHash = hashPass(v); });
+    DB.saveTerapeutas(list); $("genDialog").close(); toast("Senha redefinida para esta conta.","success");
+  };
+}
+function showKeys(){
+  var k = listKeys().map(function(x){ return esc(x); });
+  var box = $("keysList"); box.classList.remove("hidden");
+  box.innerHTML = k.length ? "Chaves: "+k.join(", ") : "Nenhuma chave armazenada ainda.";
+}
+
+function doSignup(){
+  clearErrs(["suNameErr","suEmailErr","suPassErr","suCityErr","suTermsErr"]);
+  var nome=$("suName").value.trim(), email=$("suEmail").value.trim(), pass=$("suPass").value, cidade=$("suCity").value.trim(), terms=$("suTerms").checked;
+  var ok=true;
+  if(nome.length<3){ setErr("suNameErr","Informe seu nome completo."); ok=false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setErr("suEmailErr","Informe um e-mail válido."); ok=false; }
+  if(pass.length<6){ setErr("suPassErr","A senha precisa ter pelo menos 6 caracteres."); ok=false; }
+  if(cidade.length<2){ setErr("suCityErr","Informe a cidade de atendimento."); ok=false; }
+  if(!terms){ setErr("suTermsErr","Aceite os termos para criar a conta."); ok=false; }
+  if(!ok) return;
+  var list = DB.terapeutas();
+  for(var i=0;i<list.length;i++) if(list[i].email.toLowerCase()===email.toLowerCase()){ setErr("suEmailErr","Já existe uma conta com este e-mail neste navegador."); return; }
+  var t = {
+    id: uid("t"), nome: nome, email: email, senhaHash: hashPass(pass), cidade: cidade,
+    valorPadraoSessaoEmCentavos: 25000,
+    identidade: { nomeConsultorio: "Consultório Sereno", nomeExibido: "Consultório Sereno", logoDataUrl: "" },
+    modeloMensagemWhatsapp: MSG_PADRAO,
+    horarios: defaultHorarios(), ultimoBackupEm: null, criadoEm: new Date().toISOString()
+  };
+  t.nomeExibido = nome.split(" ")[0];
+  list.push(t); DB.saveTerapeutas(list);
+  SESSION.set({terapeutaId:t.id, desde:new Date().toISOString()});
+  toast("Conta criada. Bem-vindo ao Consultório Sereno.","success");
+  boot();
+}
+function defaultHorarios(){
+  var out=[];
+  for(var d=0;d<7;d++){
+    var ativo = d>=1 && d<=5;
+    out.push({diaSemana:d, ativo:ativo, inicio:"08:00", fim:"19:00", duracaoMin:60});
+  }
+  return out;
+}
+
+function seedExample(tid){
+  var now = new Date(); var y=now.getFullYear(), m=now.getMonth();
+  var protos = [
+    {id:uid("pr"),terapeutaId:tid,nome:"Terapia floral",descricao:"Sessão de avaliação e preparo de essências florais personalizadas.",sessoesPrevistas:6,valorPadraoEmCentavos:22000,ativo:true},
+    {id:uid("pr"),terapeutaId:tid,nome:"Massagem relaxante",descricao:"Massagem de corpo inteiro com óleos vegetais e foco no relaxamento.",sessoesPrevistas:4,valorPadraoEmCentavos:18000,ativo:true},
+    {id:uid("pr"),terapeutaId:tid,nome:"Reiki",descricao:"Equilíbrio energético em sessão guiada de cerca de 50 minutos.",sessoesPrevistas:5,valorPadraoEmCentavos:20000,ativo:true},
+    {id:uid("pr"),terapeutaId:tid,nome:"Aromaterapia",descricao:"Protocolo de óleos essenciais para sono e ansiedade.",sessoesPrevistas:3,valorPadraoEmCentavos:15000,ativo:false}
+  ];
+  var nomes = [["Helena Prado","(41) 99812-3344","helena.prado@email.com","1988-04-12","em_acompanhamento"],
+    ["Rafael Matos","(41) 98877-1200","rafael.matos@email.com","1979-09-30","manutencao"],
+    ["Beatriz Oliveira","(11) 97766-5511","bia.oliveira@email.com","1994-01-21","primeiro_contato"],
+    ["Lucas Ferreira","(21) 99123-4455","lucas.f@email.com","1985-07-08","em_acompanhamento"],
+    ["Marina Costa","(41) 99650-7788","marina.costa@email.com","1990-11-03","encerrado"],
+    ["Teresa Duarte","(41) 98420-9090","teresa.duarte@email.com","1972-02-17","manutencao"]];
+  var pacs = nomes.map(function(n,i){ return {id:uid("pa"),terapeutaId:tid,nome:n[0],telefone:n[1],email:n[2],dataNascimento:n[3],faseVinculo:n[4],observacoesGerais:i===0?"Prefere horários no fim da tarde.":"",ativo:i!==4,consentimento:{texto:"Concordo com o registro das sessões para acompanhamento.",data:new Date(y,m,1).toISOString(),versao:"1.0"},criadoEm:new Date(y,m,1).toISOString()}; });
+  var pacotes = [
+    {id:uid("pk"),pacienteId:pacs[0].id,protocoloId:protos[0].id,totalSessoes:6,valorTotalEmCentavos:120000,dataInicio:new Date(y,m,3).toISOString(),status:"ativo",criadoEm:new Date(y,m,3).toISOString()},
+    {id:uid("pk"),pacienteId:pacs[1].id,protocoloId:protos[1].id,totalSessoes:4,valorTotalEmCentavos:68000,dataInicio:new Date(y,m,5).toISOString(),status:"ativo",criadoEm:new Date(y,m,5).toISOString()}
+  ];
+  var sess = [];
+  function add(pi, pri, pk, day, hh, mm, st, val){
+    var d = new Date(y,m,day,hh,mm,0,0);
+    sess.push({id:uid("se"),pacienteId:pacs[pi].id,protocoloId:pri?protos[pri].id:null,pacoteId:pk?pk.id:null,dataHoraISO:d.toISOString(),status:st,anotacoes:"",valorEmCentavos:val,criadoEm:new Date().toISOString()});
+  }
+  add(0,0,pacotes[0],2,9,0,"realizada",22000);
+  add(0,0,pacotes[0],9,9,0,"realizada",22000);
+  add(0,0,pacotes[0],16,9,0,"faltou",22000);
+  add(1,1,pacotes[1],4,18,0,"realizada",18000);
+  add(1,1,pacotes[1],11,18,0,"realizada",18000);
+  add(2,0,null,now.getDate(),10,0,"agendada",22000);
+  add(3,2,null,now.getDate(),14,0,"agendada",20000);
+  add(5,1,null,now.getDate()+1,11,0,"agendada",18000);
+  add(0,0,pacotes[0],now.getDate()+2,9,0,"agendada",22000);
+  add(3,2,null,now.getDate()+3,16,0,"agendada",20000);
+  add(4,2,null,now.getDate()-6,15,0,"cancelada",20000);
+  var cobs = [
+    {id:uid("cb"),pacienteId:pacs[0].id,origemTipo:"pacote",origemId:pacotes[0].id,valorEmCentavos:22000,vencimento:new Date(y,m,now.getDate()-10).toISOString(),dataPagamento:new Date(y,m,now.getDate()-9).toISOString(),formaPagamento:"pix",status:"paga",criadoEm:new Date(y,m,2).toISOString()},
+    {id:uid("cb"),pacienteId:pacs[1].id,origemTipo:"sessao",origemId:"avulso",valorEmCentavos:18000,vencimento:new Date(y,m,now.getDate()-3).toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date(y,m,4).toISOString()},
+    {id:uid("cb"),pacienteId:pacs[3].id,origemTipo:"sessao",origemId:"avulso",valorEmCentavos:20000,vencimento:new Date(y,m,now.getDate()+5).toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date(y,m,now.getDate()-1).toISOString()},
+    {id:uid("cb"),pacienteId:pacs[2].id,origemTipo:"sessao",origemId:"avulso",valorEmCentavos:22000,vencimento:new Date(y,m,now.getDate()-20).toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date(y,m,1).toISOString()},
+    {id:uid("cb"),pacienteId:pacs[0].id,origemTipo:"pacote",origemId:pacotes[0].id,valorEmCentavos:120000,vencimento:new Date(y,m,now.getDate()+12).toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date(y,m,3).toISOString()}
+  ];
+  DB.saveProtocolos(DB.protocolos().concat(protos));
+  DB.savePacientes(DB.pacientes().concat(pacs));
+  DB.savePacotes(DB.pacotes().concat(pacotes));
+  DB.saveSessoes(DB.sessoes().concat(sess));
+  DB.saveCobrancas(DB.cobrancas().concat(cobs));
+}
+
+/* ===== icons ===== */
+var IC = {
+  painel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',
+  agenda:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3v3M16 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 13h3M8 17h5"/></svg>',
+  calendario:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/><circle cx="8" cy="15" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>',
+  pacientes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>',
+  mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  protocolos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
+  financeiro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>',
+  config:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.5 4c.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>'
+};
+
+/* ===== navigation: single source of truth ===== */
+var SCREENS = [
+  {id:"painel", rotulo:"Painel", icone:IC.painel, desc:"Visão geral do consultório", bottom:true},
+  {id:"agenda", rotulo:"Agenda", icone:IC.agenda, desc:"Consultas por data", bottom:true},
+  {id:"calendario", rotulo:"Calendário", icone:IC.calendario, desc:"Mês com horários vagos", bottom:true},
+  {id:"pacientes", rotulo:"Pacientes", icone:IC.pacientes, desc:"Cadastro e fichas", bottom:true},
+  {id:"protocolos", rotulo:"Protocolos", icone:IC.protocolos, desc:"Catálogo de terapias", bottom:false},
+  {id:"financeiro", rotulo:"Financeiro", icone:IC.financeiro, desc:"Recebimentos e cobranças", bottom:false},
+  {id:"config", rotulo:"Configurações", icone:IC.config, desc:"Identidade, horários e backup", bottom:false}
+];
+var CURRENT = {screen:"painel", pacienteId:null, fichaTab:"sessoes"};
+var calState = {ano:new Date().getFullYear(), mes:new Date().getMonth(), sel:null};
+var agendaFiltro = "todas";
+var pacFiltro = {q:"", ativo:"ativos"};
+var finFiltro = {periodo:"mes", status:"todos"};
+
+function go(id, extra){
+  CURRENT.screen = id;
+  if(extra && extra.pacienteId) CURRENT.pacienteId = extra.pacienteId;
+  if(extra && extra.fichaTab) CURRENT.fichaTab = extra.fichaTab;
+  if(extra && extra.dataPreset) calState.sel = extra.dataPreset;
+  closeSheet();
+  renderShell();
+  window.scrollTo(0,0);
+}
+
+function renderShell(){
+  var t = currentTherapist();
+  if(!t){ $("appRoot").classList.add("hidden"); $("bottomNav").classList.add("hidden"); $("authRoot").classList.remove("hidden"); return; }
+  $("authRoot").classList.add("hidden");
+  $("appRoot").classList.remove("hidden");
+  var ident = t.identidade || {};
+  var nomeC = ident.nomeConsultorio || "Consultório Sereno";
+  var nomeE = ident.nomeExibido || nomeC;
+  document.title = nomeE + " · Gestão para Terapeutas";
+  paintBrand(ident, nomeE);
+  var side = $("sideNav"); side.innerHTML="";
+  SCREENS.forEach(function(sc){
+    var b = h("button",{class:"nav-item", type:"button", "aria-current": CURRENT.screen===sc.id?"page":"false"});
+    b.innerHTML = sc.icone + '<span>'+esc(sc.rotulo)+'</span>';
+    b.addEventListener("click", function(){ go(sc.id); });
+    side.appendChild(b);
+  });
+  renderBottom();
+  renderSheet();
+  renderBackupBanner();
+  renderScreen();
+  $("bottomNav").classList.remove("hidden");
+}
+function paintBrand(ident, nomeE){
+  var letters = (nomeE||"CS").split(" ").filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join("").toUpperCase() || "CS";
+  var target = [$("sideLogo")];
+  target.forEach(function(el){
+    el.innerHTML="";
+    if(ident.logoDataUrl){ var im=new Image(); im.src=ident.logoDataUrl; im.alt="Logo do consultório"; el.appendChild(im); }
+    else el.textContent = letters;
+  });
+  var hdr = $("mainHeader");
+  hdr.innerHTML = "";
+  var br = h("div",{class:"brand-row"});
+  var lg = h("div",{class:"brand-logo"});
+  if(ident.logoDataUrl){ var im2=new Image(); im2.src=ident.logoDataUrl; im2.alt="Logo do consultório"; lg.appendChild(im2); } else lg.textContent = letters;
+  var tx = h("div",{style:"min-width:0;"});
+  var scr = SCREENS.filter(function(s){ return s.id===CURRENT.screen; })[0] || SCREENS[0];
+  tx.innerHTML = '<span class="eyebrow-pill">'+esc(scr.desc)+'</span><div class="brand-name" style="font-size:1.25rem;margin-top:4px;">'+esc(nomeC(ident))+'</div><div class="muted" style="font-size:0.85rem;">'+esc(t_nome())+' · '+esc(scr.rotulo)+'</div>';
+  br.appendChild(lg); br.appendChild(tx); hdr.appendChild(br);
+}
+function nomeC(ident){ return ident.nomeConsultorio || "Consultório Sereno"; }
+function t_nome(){ var t=currentTherapist(); return t?t.nome:""; }
+
+function renderBottom(){
+  var bn = $("bottomNav"); bn.innerHTML="";
+  var bottomScreens = SCREENS.filter(function(s){ return s.bottom; });
+  bottomScreens.forEach(function(sc){
+    var b = h("button",{class:"nav-item", type:"button", "aria-current": CURRENT.screen===sc.id?"page":"false"});
+    b.innerHTML = sc.icone + '<span>'+esc(sc.rotulo)+'</span>';
+    b.addEventListener("click", function(){ go(sc.id); });
+    bn.appendChild(b);
+  });
+  var restIds = SCREENS.filter(function(s){ return !s.bottom; }).map(function(s){ return s.id; });
+  var inside = restIds.indexOf(CURRENT.screen)>=0;
+  var mb = h("button",{class:"nav-item"+(inside?" more-active":""), type:"button", "aria-haspopup":"dialog", "aria-expanded": "false"});
+  mb.id = "moreBtn";
+  mb.innerHTML = IC.mais + '<span>Mais</span>';
+  mb.addEventListener("click", openSheet);
+  bn.appendChild(mb);
+}
+function renderSheet(){
+  var box = $("sheetItems"); box.innerHTML="";
+  SCREENS.filter(function(s){ return !s.bottom; }).forEach(function(sc){
+    var b = h("button",{class:"sheet-item", type:"button"});
+    b.innerHTML = sc.icone + '<span><strong>'+esc(sc.rotulo)+'</strong><br><span class="muted" style="font-size:0.8rem;">'+esc(sc.desc)+'</span></span>';
+    b.addEventListener("click", function(){ go(sc.id); });
+    box.appendChild(b);
+  });
+}
+function openSheet(){ $("moreSheet").classList.add("open"); $("sheetBackdrop").classList.add("open"); var mb=$("moreBtn"); if(mb) mb.setAttribute("aria-expanded","true"); }
+function closeSheet(){ $("moreSheet").classList.remove("open"); $("sheetBackdrop").classList.remove("open"); var mb=$("moreBtn"); if(mb) mb.setAttribute("aria-expanded","false"); }
+$("sheetClose").addEventListener("click", closeSheet);
+$("sheetBackdrop").addEventListener("click", closeSheet);
+
+function renderBackupBanner(){
+  var t = currentTherapist(); if(!t) return;
+  var until = DB.dismiss();
+  var pacs = myPacientes();
+  var old = !t.ultimoBackupEm || (Date.now()-new Date(t.ultimoBackupEm).getTime()) > 7*86400000;
+  var dismissed = until && Date.now() < until;
+  if(old && pacs.length>0 && !dismissed && CURRENT.screen==="painel" && !$("backupTopShown")){
+    $("alertTopText").innerHTML = "";
+    $("alertTopText").textContent = "Seu último backup tem mais de 7 dias. Faça uma exportação em Configurações.";
+    $("alertTop").classList.remove("hidden");
+  }
+}
+
+/* ===== screens ===== */
+function renderScreen(){
+  var root = $("screen");
+  var map = {painel:screenPainel, agenda:screenAgenda, calendario:screenCalendario, pacientes:screenPacientes, ficha:screenFicha, protocolos:screenProtocolos, financeiro:screenFinanceiro, config:screenConfig};
+  var key = CURRENT.screen;
+  if(key==="ficha" && !findPaciente(CURRENT.pacienteId)) key="pacientes";
+  root.innerHTML = "";
+  if(map[key]) map[key](root);
+  var scr = SCREENS.filter(function(s){ return s.id===key; })[0];
+  var hdrs = $("mainHeader");
+  var nomeE = (currentTherapist()&&currentTherapist().identidade && currentTherapist().identidade.nomeExibido) || "Consultório Sereno";
+  // refresh header label to match current screen
+  var rot = scr?scr.rotulo:"Ficha";
+  var d = hdrs.querySelector(".muted"); if(d) d.textContent = (currentTherapist()?currentTherapist().nome:"") + " · " + rot;
+  var e = hdrs.querySelector(".eyebrow-pill"); if(e && scr) e.textContent = scr.desc;
+}
+
+/* Painel */
+function screenPainel(root){
+  var t = currentTherapist();
+  var hoje = new Date(); var ini = startOfDay(hoje);
+  var fim = new Date(ini); fim.setDate(fim.getDate()+1);
+  var recebidoMes = myCobrancas().filter(function(c){ var d=new Date(c.dataPagamento||0); return c.status==="paga" && d.getMonth()===hoje.getMonth() && d.getFullYear()===hoje.getFullYear(); }).reduce(function(a,c){ return a+c.valorEmCentavos; },0);
+  var aReceber = myCobrancas().filter(function(c){ return cobrancaStatusDerivado(c)!=="paga" && cobrancaStatusDerivado(c)!=="cancelada"; });
+  var aReceberTotal = aReceber.reduce(function(a,c){ return a+c.valorEmCentavos; },0);
+  var ativos = myPacientes().filter(function(p){ return p.ativo; }).length;
+  var realizadasMes = mySessoes().filter(function(s){ var d=new Date(s.dataHoraISO); return s.status==="realizada" && d.getMonth()===hoje.getMonth() && d.getFullYear()===hoje.getFullYear(); }).length;
+  var pacs = myPacientes();
+  var html = '';
+  html += '<section class="card-s" style="margin-bottom:14px;background:linear-gradient(135deg,#e3ece6,#f4efe6);">';
+  html += '<h2 style="font-size:1.35rem;">Olá, '+esc((t.nomeExibido||t.nome).split(" ")[0])+'.</h2>';
+  html += '<p class="sub" style="margin:4px 0 0;">'+esc(fmtDateLong(hoje))+'. Veja como está o seu dia.</p>';
+  html += '<div class="btn-row" style="margin-top:12px;"><button class="btn-s" type="button" id="btnNovoPac">Novo paciente</button><button class="btn-s btn-out" type="button" id="btnAgendar">Agendar consulta</button></div>';
+  html += '</section>';
+  html += '<div class="kpi-grid" style="margin-bottom:14px;">';
+  html += kpiCard("Recebido no mês", fmtBRL(recebidoMes), "Cobranças pagas em "+MESES[hoje.getMonth()]);
+  html += kpiCard("A receber", fmtBRL(aReceberTotal), aReceber.length+(aReceber.length===1?" cobrança em aberto":" cobranças em aberto"));
+  html += kpiCard("Pacientes ativos", String(ativos), "de "+pacs.length+" cadastrados");
+  html += kpiCard("Sessões realizadas", String(realizadasMes), "no mês de "+MESES[hoje.getMonth()]);
+  html += '</div>';
+  var consultas = mySessoes().filter(function(s){ var d=new Date(s.dataHoraISO); return d>=ini && d<fim && s.status!=="cancelada"; }).sort(function(a,b){ return a.dataHoraISO<b.dataHoraISO?-1:1; });
+  html += '<div class="grid-cards two">';
+  html += '<section class="card-s"><h3>Consultas de hoje</h3><p class="sub">Agendadas e realizadas ao longo do dia.</p>';
+  if(!consultas.length) html += '<p class="muted">Nenhuma consulta marcada para hoje.</p>';
+  consultas.forEach(function(s){
+    var p = findPaciente(s.pacienteId);
+    html += '<div class="row-line"><div><strong>'+esc(fmtTime(s.dataHoraISO))+' · '+esc(p?p.nome:"")+'</strong><div class="muted" style="font-size:0.8rem;">'+esc(sessProtoName(s))+'</div></div><div class="btn-row">'+badgeStatus(s.status)+(s.status==="agendada"?'<button class="btn-s btn-wa btn-sm" type="button" data-wa="'+s.id+'">'+IC.wa+' Enviar confirmação</button>':'')+'</div></div>';
+  });
+  html += '<p class="helper" style="margin-top:10px;">Cada consulta agendada tem um botão para abrir a confirmação no WhatsApp.</p></section>';
+  var top3 = aReceber.slice().sort(function(a,b){ return a.vencimento<b.vencimento?-1:1; }).slice(0,3);
+  html += '<section class="card-s"><h3>A receber</h3><p class="sub">As três cobranças mais antigas, da mais vencida para a mais recente.</p>';
+  if(!top3.length) html += '<p class="muted">Nenhuma cobrança em aberto.</p>';
+  top3.forEach(function(c){
+    var p = findPaciente(c.pacienteId);
+    var st = cobrancaStatusDerivado(c);
+    html += '<div class="row-line"><div><strong>'+esc(p?p.nome:"")+'</strong><div class="muted" style="font-size:0.8rem;">Venc. '+fmtDate(c.vencimento)+'</div></div><div class="btn-row"><span class="'+badgeCls(st)+'">'+esc(STATUS_COB[st])+'</span><strong>'+fmtBRL(c.valorEmCentavos)+'</strong></div></div>';
+  });
+  html += '<div style="margin-top:10px;"><button class="link-s" type="button" data-go="financeiro">Ver tudo no Financeiro</button></div></section>';
+  html += '</div>';
+  html += '<section class="card-s" style="margin-top:14px;"><h3>Pacientes por fase de vínculo</h3><p class="sub">Distribuição atual da sua carteira.</p><div class="btn-row">';
+  Object.keys(FASES).forEach(function(k){
+    var n = pacs.filter(function(p){ return p.faseVinculo===k; }).length;
+    html += '<span class="badge-s">'+esc(FASES[k])+': '+n+'</span>';
+  });
+  html += '</div></section>';
+  root.innerHTML = html;
+  bindCommon(root);
+  $("btnNovoPac").onclick = function(){ openPacienteForm(null); };
+  $("btnAgendar").onclick = function(){ openSessaoForm({}); };
+  root.querySelectorAll("[data-go]").forEach(function(b){ b.onclick=function(){ go(b.getAttribute("data-go")); }; });
+  root.querySelectorAll("[data-wa]").forEach(function(b){ b.onclick=function(){ var s=mySessoes().filter(function(x){ return x.id===b.getAttribute("data-wa"); })[0]; if(s) sendConfirmation(s); }; });
+}
+function kpiCard(lbl, val, cap){
+  return '<div class="card-s" style="padding:14px;"><div class="kpi-lbl">'+esc(lbl)+'</div><div class="kpi-val">'+esc(val)+'</div><div class="kpi-cap">'+esc(cap)+'</div></div>';
+}
+function badgeCls(st){
+  if(st==="realizada"||st==="paga") return "badge-s";
+  if(st==="agendada"||st==="pendente") return "badge-s badge-blue";
+  if(st==="vencida"||st==="faltou") return "badge-s badge-red";
+  if(st==="cancelada") return "badge-s badge-grey";
+  return "badge-s";
+}
+function badgeStatus(st){ return '<span class="'+badgeCls(st)+'">'+esc(STATUS_SESSAO[st]||st)+'</span>'; }
+function sessProtoName(s){ var pr = s.protocoloId?findProtocolo(s.protocoloId):null; return pr?pr.nome:"Sem protocolo"; }
+function bindCommon(root){}
+
+/* Agenda */
+function screenAgenda(root){
+  var hoje = startOfDay(new Date());
+  var amanha = new Date(hoje); amanha.setDate(amanha.getDate()+1);
+  var em8 = new Date(hoje); em8.setDate(em8.getDate()+8);
+  var all = mySessoes().slice().sort(function(a,b){ return a.dataHoraISO<b.dataHoraISO?-1:1; });
+  var groups = {hoje:[],amanha:[],semana:[],depois:[]};
+  all.forEach(function(s){
+    var d = new Date(s.dataHoraISO);
+    if(sameDay(d,hoje)) groups.hoje.push(s);
+    else if(sameDay(d,amanha)) groups.amanha.push(s);
+    else if(d>=amanha && d<em8) groups.semana.push(s);
+    else if(d>=em8) groups.depois.push(s);
+  });
+  var html = '<section class="card-s"><div class="row-line" style="border:none;padding:0 0 8px;"><div><h2>Agenda</h2><p class="sub" style="margin:0;">Consultas agrupadas por data. Mude o status direto na linha.</p></div><button class="btn-s" type="button" id="btnNovaSessao">Agendar consulta</button></div>';
+  html += '<div class="btn-row" style="margin-bottom:8px;"><span class="badge-s">'+mySessoes().filter(function(s){return s.status==="agendada";}).length+' agendadas</span><span class="badge-s badge-grey">'+mySessoes().filter(function(s){return s.status==="realizada";}).length+' realizadas</span></div></section>';
+  html += agendaGroup("Hoje", groups.hoje);
+  html += agendaGroup("Amanhã", groups.amanha);
+  html += agendaGroup("Próximos 7 dias", groups.semana);
+  html += agendaGroup("Depois", groups.depois);
+  root.innerHTML = html;
+  $("btnNovaSessao").onclick = function(){ openSessaoForm({}); };
+  root.querySelectorAll("[data-status]").forEach(function(sel){ sel.onchange=function(){ changeStatus(sel.getAttribute("data-id"), sel.value); }; });
+  root.querySelectorAll("[data-wa]").forEach(function(b){ b.onclick=function(){ var s=mySessoes().filter(function(x){ return x.id===b.getAttribute("data-wa"); })[0]; if(s) sendConfirmation(s); }; });
+  root.querySelectorAll("[data-del-ses]").forEach(function(b){ b.onclick=function(){ deleteSessao(b.getAttribute("data-del-ses")); }; });
+}
+function agendaGroup(titulo, list){
+  var html = '<div class="group-h">'+esc(titulo)+' · '+list.length+'</div><div class="card-s" style="padding:6px 16px;">';
+  if(!list.length) html += '<p class="muted" style="padding:10px 0;">Nenhuma sessão neste período.</p>';
+  list.forEach(function(s){
+    var p = findPaciente(s.pacienteId);
+    html += '<div class="row-line"><div style="min-width:0;flex:1;"><strong>'+esc(fmtTime(s.dataHoraISO))+' · '+esc(p?p.nome:"")+'</strong><div class="muted" style="font-size:0.8rem;">'+esc(fmtDate(s.dataHoraISO))+' · '+esc(sessProtoName(s))+'</div></div>';
+    html += '<div class="btn-row" style="align-items:center;"><select class="input-s" style="min-height:40px;width:auto;font-size:14px;" data-status data-id="'+s.id+'" aria-label="Status da sessão">';
+    ["agendada","realizada","faltou","cancelada"].forEach(function(st){ html += '<option value="'+st+'"'+(st===s.status?' selected':'')+'>'+STATUS_SESSAO[st]+'</option>'; });
+    html += '</select>';
+    if(s.status==="agendada") html += '<button class="btn-s btn-wa btn-sm" type="button" data-wa="'+s.id+'">'+IC.wa+' Enviar confirmação</button>';
+    html += '<button class="btn-s btn-ghost btn-sm" type="button" data-del-ses="'+s.id+'">Excluir</button>';
+    html += '</div></div>';
+  });
+  return html + '</div>';
+}
+function changeStatus(id, novo){
+  var sessoes = DB.sessoes(); var s=null;
+  sessoes.forEach(function(x){ if(x.id===id) s=x; });
+  if(!s) return;
+  if(novo==="realizada" && s.status!=="realizada"){
+    var pac = s.pacoteId ? findPacote(s.pacoteId) : null;
+    var pacOpen = pac && saldoPacote(pac)>0 && pac.status==="ativo";
+    openRealizadaDialog(s, pacOpen?pac:null);
+    return;
+  }
+  s.status = novo; DB.saveSessoes(sessoes); toast("Status atualizado para "+STATUS_SESSAO[novo]+".","success"); renderShell();
+}
+function openRealizadaDialog(s, pac){
+  var p = findPaciente(s.pacienteId);
+  var d = $("genDialogBody");
+  var pacBlock = pac ? '<div class="field"><label class="chk"><input type="checkbox" id="rzAbate" checked> Abater 1 sessão do pacote (saldo atual: '+saldoPacote(pac)+' de '+pac.totalSessoes+')</label><div class="helper">O saldo é calculado a partir das sessões realizadas.</div></div>' : '<p class="helper">Este paciente não tem pacote com saldo para esta sessão.</p>';
+  d.innerHTML = '<h2>Marcar como realizada</h2><p class="sub">Sessão de '+esc(p?p.nome:"")+' em '+fmtDate(s.dataHoraISO)+' às '+fmtTime(s.dataHoraISO)+'.</p>'+pacBlock+
+    '<div class="field"><label class="chk"><input type="checkbox" id="rzCobra" checked> Gerar cobrança avulsa de '+fmtBRL(s.valorEmCentavos)+'</label><div class="helper">A cobrança aparece no Financeiro como pendente.</div></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="rzCancel">Cancelar</button><button class="btn-s" type="button" id="rzOk">Confirmar</button></div>';
+  $("genDialog").showModal();
+  $("rzCancel").onclick = function(){ $("genDialog").close(); renderShell(); };
+  $("rzOk").onclick = function(){
+    var sessoes = DB.sessoes(); sessoes.forEach(function(x){ if(x.id===s.id) x.status="realizada"; });
+    DB.saveSessoes(sessoes);
+    if($("rzCobra").checked){
+      var cobs = DB.cobrancas();
+      cobs.push({id:uid("cb"),pacienteId:s.pacienteId,origemTipo:"sessao",origemId:s.id,valorEmCentavos:s.valorEmCentavos,vencimento:new Date(Date.now()+7*86400000).toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date().toISOString()});
+      DB.saveCobrancas(cobs);
+    }
+    $("genDialog").close();
+    toast("Sessão marcada como realizada.","success");
+    renderShell();
+  };
+}
+function deleteSessao(id){
+  if(!confirm("Excluir esta sessão?")) return;
+  DB.saveSessoes(DB.sessoes().filter(function(x){ return x.id!==id; }));
+  toast("Sessão excluída."); renderShell();
+}
+
+/* Sessão form (dialog) */
+function openSessaoForm(pre){
+  var pacs = myPacientes().filter(function(p){ return p.ativo; });
+  var prots = myProtocolos().filter(function(p){ return p.ativo; });
+  var d = $("genDialogBody");
+  var dt = pre.dataHoraISO ? toLocalInput(pre.dataHoraISO) : toLocalInput(new Date(Date.now()+86400000).toISOString().slice(0,10)+"T10:00:00");
+  if(pre.dataHoraISO===undefined && pre.date){ dt = pre.date+"T"+(pre.hora||"10:00"); }
+  var opts = pacs.map(function(p){ return '<option value="'+p.id+'">'+esc(p.nome)+'</option>'; }).join("");
+  var popts = '<option value="">Sem protocolo</option>'+prots.map(function(p){ return '<option value="'+p.id+'">'+esc(p.nome)+'</option>'; }).join("");
+  if(!pacs.length){ d.innerHTML='<h2>Agendar consulta</h2><p class="sub">Cadastre um paciente antes de agendar.</p><button class="btn-s" type="button" id="sfNewPac">Novo paciente</button>'; $("genDialog").showModal(); $("sfNewPac").onclick=function(){ $("genDialog").close(); openPacienteForm(null); }; return; }
+  d.innerHTML = '<h2>Agendar consulta</h2><p class="sub">Escolha o paciente, o protocolo e o horário.</p>'+
+    '<div class="field"><label for="sfPac">Paciente</label><select class="input-s" id="sfPac">'+opts+'</select></div>'+
+    '<div class="field"><label for="sfProt">Protocolo (opcional)</label><select class="input-s" id="sfProt">'+popts+'</select><div class="helper">Ao escolher um protocolo, o valor padrão é preenchido.</div></div>'+
+    '<div class="field"><label for="sfDt">Data e hora</label><input class="input-s" id="sfDt" type="datetime-local" value="'+dt+'"><div class="helper">Horários fora da grade de atendimento também podem ser marcados.</div></div>'+
+    '<div class="field"><label for="sfVal">Valor da sessão (R$)</label><input class="input-s" id="sfVal" type="text" value="'+fmtBRL(valorPadraoTerapeuta()).replace("R$ ","")+'"><div class="helper">Valor cobrado nesta sessão.</div><div class="err" id="sfErr"></div></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="sfCancel">Cancelar</button><button class="btn-s" type="button" id="sfOk">Agendar</button></div>';
+  $("genDialog").showModal();
+  $("sfProt").onchange = function(){ var pr = findProtocolo($("sfProt").value); if(pr) $("sfVal").value = fmtBRL(pr.valorPadraoEmCentavos).replace("R$ ",""); };
+  if(pre.pacienteId) $("sfPac").value = pre.pacienteId;
+  $("sfCancel").onclick = function(){ $("genDialog").close(); };
+  $("sfOk").onclick = function(){
+    var pid = $("sfPac").value; var prid = $("sfProt").value || null;
+    var when = $("sfDt").value; var v = parseMoney($("sfVal").value);
+    if(!when){ $("sfErr").textContent="Escolha a data e a hora."; return; }
+    if(v===null){ $("sfErr").textContent="Informe um valor válido."; return; }
+    var pk = null; var active = myPacotes().filter(function(x){ return x.pacienteId===pid && x.status==="ativo" && (!prid || x.protocoloId===prid) && saldoPacote(x)>0; })[0];
+    if(active) pk = active;
+    var s = {id:uid("se"),pacienteId:pid,protocoloId:prid,pacoteId:pk?pk.id:null,dataHoraISO:fromLocalInput(when),status:"agendada",anotacoes:"",valorEmCentavos:v,criadoEm:new Date().toISOString()};
+    var list = DB.sessoes(); list.push(s); DB.saveSessoes(list);
+    $("genDialog").close(); toast("Consulta agendada.","success"); renderShell();
+  };
+}
+function valorPadraoTerapeuta(){ var t=currentTherapist(); return t?t.valorPadraoSessaoEmCentavos:25000; }
+
+/* Calendário */
+function screenCalendario(root){
+  var ano = calState.ano, mes = calState.mes;
+  var first = new Date(ano,mes,1); var startOffset = first.getDay();
+  var daysInMonth = new Date(ano,mes+1,0).getDate();
+  var hoje = new Date();
+  var sess = mySessoes();
+  var t = currentTherapist();
+  var horarios = t.horarios || defaultHorarios();
+  var realMes = sess.filter(function(s){ var d=new Date(s.dataHoraISO); return d.getMonth()===mes && d.getFullYear()===ano && s.status==="realizada"; }).length;
+  var agMes = sess.filter(function(s){ var d=new Date(s.dataHoraISO); return d.getMonth()===mes && d.getFullYear()===ano && s.status==="agendada"; }).length;
+  var vagosMes = 0;
+  for(var dd=1; dd<=daysInMonth; dd++){ vagosMes += horariosVagosDia(new Date(ano,mes,dd), horarios, sess).length; }
+  var html = '<section class="card-s"><div class="row-line" style="border:none;padding:0;"><div><h2>'+esc(MESES[mes].charAt(0).toUpperCase()+MESES[mes].slice(1))+' de '+ano+'</h2><p class="sub" style="margin:0;">Toque em um dia para ver as sessões e os horários vagos.</p></div>';
+  html += '<div class="btn-row"><button class="btn-s btn-out btn-sm" type="button" id="calPrev" aria-label="Mês anterior">&larr;</button><button class="btn-s btn-out btn-sm" type="button" id="calToday">Hoje</button><button class="btn-s btn-out btn-sm" type="button" id="calNext" aria-label="Próximo mês">&rarr;</button></div></div>';
+  html += '<div class="btn-row" style="margin-top:10px;"><span class="badge-s">Realizadas: '+realMes+'</span><span class="badge-s badge-blue">Agendadas: '+agMes+'</span><span class="badge-s badge-grey">Horários vagos: '+vagosMes+'</span></div></section>';
+  html += '<section class="card-s" style="margin-top:12px;padding:10px;"><div class="cal-grid">';
+  DIAS_CURTO.forEach(function(x){ html += '<div class="cal-dow">'+x+'</div>'; });
+  for(var i=0;i<startOffset;i++) html += '<div class="cal-cell other" aria-hidden="true"></div>';
+  for(var day=1; day<=daysInMonth; day++){
+    var date = new Date(ano,mes,day);
+    var dayS = sess.filter(function(s){ var d=new Date(s.dataHoraISO); return sameDay(d,date) && s.status!=="cancelada"; });
+    var vagos = horariosVagosDia(date, horarios, sess).length;
+    var isHoje = sameDay(date,hoje);
+    var isSel = calState.sel && sameDay(new Date(calState.sel), date);
+    var cls = "cal-cell"+(isHoje?" today":"")+(isSel?" sel":"");
+    var dots = dayS.map(function(s){ return '<span class="dot" style="background:'+dotColor(s.status)+'" title="'+STATUS_SESSAO[s.status]+'"></span>'; }).join("");
+    html += '<button class="'+cls+'" type="button" data-day="'+day+'" aria-label="Dia '+day+', '+dayS.length+' sessões, '+vagos+' horários vagos"><span class="cal-num">'+day+'</span>';
+    if(dayS.length) html += '<span class="dots">'+dots+'</span><span class="cal-free">'+dayS.length+' ses.</span>';
+    if(vagos) html += '<span class="cal-free">'+vagos+' vagos</span>';
+    html += '</button>';
+  }
+  html += '</div></section>';
+  html += '<section class="card-s" id="calDetail" style="margin-top:12px;"></section>';
+  root.innerHTML = html;
+  $("calPrev").onclick = function(){ calState.mes--; if(calState.mes<0){calState.mes=11;calState.ano--;} calState.sel=null; renderShell(); };
+  $("calNext").onclick = function(){ calState.mes++; if(calState.mes>11){calState.mes=0;calState.ano++;} calState.sel=null; renderShell(); };
+  $("calToday").onclick = function(){ var n=new Date(); calState.ano=n.getFullYear(); calState.mes=n.getMonth(); calState.sel=n.toISOString(); renderShell(); };
+  root.querySelectorAll("[data-day]").forEach(function(b){ b.onclick=function(){ calState.sel = new Date(ano,mes,Number(b.getAttribute("data-day")),12).toISOString(); renderScreen(); $("calDetail").scrollIntoView({behavior:"smooth",block:"nearest"}); }; });
+  if(calState.sel) renderCalDetail(new Date(calState.sel), horarios, sess);
+  else $("calDetail").innerHTML = '<h3>Detalhe do dia</h3><p class="sub">Escolha um dia no calendário para ver as sessões.</p>';
+}
+function dotColor(st){ return {agendada:"#4f7fb0", realizada:"#5b7f6a", faltou:"#b0553f", cancelada:"#9aa0a6"}[st]||"#888"; }
+function horariosVagosDia(date, horarios, sess){
+  var cfg = horarios[date.getDay()];
+  if(!cfg || !cfg.ativo) return [];
+  var out=[];
+  var ini = toMin(cfg.inicio), fim = toMin(cfg.fim), step = cfg.duracaoMin||60;
+  for(var m=ini; m+step<=fim; m+=step){
+    var ocupado = sess.some(function(s){ if(s.status==="cancelada") return false; var d=new Date(s.dataHoraISO); return sameDay(d,date) && (d.getHours()*60+d.getMinutes())===m; });
+    if(!ocupado) out.push(fromMin(m));
+  }
+  return out;
+}
+function toMin(hhmm){ var p=String(hhmm).split(":"); return Number(p[0])*60+Number(p[1]||0); }
+function fromMin(m){ return pad(Math.floor(m/60))+":"+pad(m%60); }
+function renderCalDetail(date, horarios, sess){
+  var box = $("calDetail");
+  var list = sess.filter(function(s){ return sameDay(new Date(s.dataHoraISO),date); }).sort(function(a,b){ return a.dataHoraISO<b.dataHoraISO?-1:1; });
+  var vagos = horariosVagosDia(date, horarios, sess);
+  var cfg = horarios[date.getDay()];
+  var html = '<h3>'+esc(fmtDateLong(date))+'</h3><p class="sub">'+list.length+(list.length===1?" sessão":" sessões")+' neste dia.</p>';
+  if(!list.length) html += '<p class="muted">Nenhuma sessão marcada.</p>';
+  list.forEach(function(s){
+    var p = findPaciente(s.pacienteId);
+    html += '<div class="row-line"><div><strong>'+esc(fmtTime(s.dataHoraISO))+' · '+esc(p?p.nome:"")+'</strong><div class="muted" style="font-size:0.8rem;">'+esc(sessProtoName(s))+'</div></div><div class="btn-row">'+badgeStatus(s.status)+(s.status==="agendada"?'<button class="btn-s btn-wa btn-sm" type="button" data-wa="'+s.id+'">'+IC.wa+' WhatsApp</button>':'')+'</div></div>';
+  });
+  html += '<h3 style="margin-top:16px;">Horários vagos</h3>';
+  if(!cfg || !cfg.ativo){
+    html += '<p class="muted">Sem atendimento configurado neste dia. <button class="link-s" type="button" data-go="config">Configurar horários</button></p>';
+  } else if(!vagos.length){
+    html += '<p class="muted">Todos os horários configurados estão ocupados.</p>';
+  } else {
+    html += '<div class="btn-row">';
+    vagos.forEach(function(v){ html += '<button class="btn-s btn-out btn-sm" type="button" data-vago="'+v+'">'+v+'</button>'; });
+    html += '</div>';
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("[data-wa]").forEach(function(b){ b.onclick=function(){ var s=sess.filter(function(x){ return x.id===b.getAttribute("data-wa"); })[0]; if(s) sendConfirmation(s); }; });
+  box.querySelectorAll("[data-go]").forEach(function(b){ b.onclick=function(){ go(b.getAttribute("data-go")); }; });
+  box.querySelectorAll("[data-vago]").forEach(function(b){ b.onclick=function(){
+    var v=b.getAttribute("data-vago"); var iso = pad(date.getMonth()+1); var y = date.getFullYear();
+    var dstr = y+"-"+iso+"-"+pad(date.getDate());
+    openSessaoForm({date:dstr, hora:v});
+  }; });
+}
+
+/* Pacientes */
+function screenPacientes(root){
+  var list = myPacientes().filter(function(p){
+    if(pacFiltro.ativo==="ativos" && !p.ativo) return false;
+    if(pacFiltro.ativo==="inativos" && p.ativo) return false;
+    var q = pacFiltro.q.toLowerCase();
+    if(q && p.nome.toLowerCase().indexOf(q)<0 && p.telefone.replace(/\D/g,"").indexOf(q.replace(/\D/g,""))<0) return false;
+    return true;
+  }).sort(function(a,b){ return a.nome<b.nome?-1:1; });
+  var html = '<section class="card-s"><div class="row-line" style="border:none;padding:0 0 6px;"><div><h2>Pacientes</h2><p class="sub" style="margin:0;">Busque por nome ou telefone. Toque em uma linha para abrir a ficha.</p></div><button class="btn-s" type="button" id="btnNovoPac2">Novo paciente</button></div>';
+  html += '<div class="grid-cards two" style="gap:10px;margin-top:8px;"><div class="field"><label for="pacQ">Buscar</label><input class="input-s" id="pacQ" type="search" placeholder="Nome ou telefone" value="'+esc(pacFiltro.q)+'"><div class="helper">Digite parte do nome ou o telefone com DDD.</div></div>';
+  html += '<div class="field"><label for="pacAtivo">Situação</label><select class="input-s" id="pacAtivo"><option value="ativos"'+(pacFiltro.ativo==="ativos"?" selected":"")+'>Ativos</option><option value="inativos"'+(pacFiltro.ativo==="inativos"?" selected":"")+'>Inativos</option><option value="todos"'+(pacFiltro.ativo==="todos"?" selected":"")+'>Todos</option></select></div></div>';
+  html += '<div class="btn-row"><span class="badge-s">'+list.length+(list.length===1?" paciente":" pacientes")+'</span></div></section>';
+  html += '<section class="card-s" style="margin-top:12px;padding:6px 14px;"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nome</th><th>Telefone</th><th>Fase</th><th>Situação</th></tr></thead><tbody>';
+  if(!list.length) html += '<tr><td colspan="4" class="muted">Nenhum paciente encontrado com este filtro.</td></tr>';
+  list.forEach(function(p){
+    html += '<tr style="cursor:pointer;" data-pac="'+p.id+'" tabindex="0"><td><strong>'+esc(p.nome)+'</strong></td><td>'+esc(p.telefone||"Sem telefone")+'</td><td><span class="badge-s">'+esc(FASES[p.faseVinculo])+'</span></td><td><span class="'+(p.ativo?"badge-s":"badge-s badge-grey")+'">'+(p.ativo?"Ativo":"Inativo")+'</span></td></tr>';
+  });
+  html += '</tbody></table></div></section>';
+  root.innerHTML = html;
+  $("pacQ").oninput = function(){ pacFiltro.q = $("pacQ").value; screenPacientesRerender(); };
+  $("pacAtivo").onchange = function(){ pacFiltro.ativo = $("pacAtivo").value; screenPacientesRerender(); };
+  $("btnNovoPac2").onclick = function(){ openPacienteForm(null); };
+  root.querySelectorAll("[data-pac]").forEach(function(tr){
+    tr.onclick = function(){ go("ficha",{pacienteId:tr.getAttribute("data-pac"), fichaTab:"sessoes"}); };
+    tr.onkeydown = function(e){ if(e.key==="Enter") tr.click(); };
+  });
+}
+function screenPacientesRerender(){
+  var focus = document.activeElement && document.activeElement.id;
+  var pos = $("pacQ") ? $("pacQ").selectionStart : 0;
+  renderScreen();
+  if(focus==="pacQ"){ var q=$("pacQ"); if(q){ q.focus(); q.setSelectionRange(pos,pos); } }
+}
+
+function openPacienteForm(p){
+  var d = $("genDialogBody");
+  var edit = !!p;
+  var c = p || {nome:"",telefone:"",email:"",dataNascimento:"",faseVinculo:"primeiro_contato",observacoesGerais:"",ativo:true,consentimento:null};
+  var faseOpts = Object.keys(FASES).map(function(k){ return '<option value="'+k+'"'+(c.faseVinculo===k?" selected":"")+'>'+FASES[k]+'</option>'; }).join("");
+  d.innerHTML = '<h2>'+(edit?"Editar paciente":"Novo paciente")+'</h2><p class="sub">Dados de cadastro. O consentimento fica registrado com data e versão.</p>'+
+    '<div class="field"><label for="pfNome">Nome completo</label><input class="input-s" id="pfNome" value="'+esc(c.nome)+'" autocomplete="off" placeholder="Ex.: Helena Prado"><div class="err" id="pfNomeErr"></div></div>'+
+    '<div class="field"><label for="pfTel">Telefone com DDD</label><input class="input-s" id="pfTel" type="tel" inputmode="tel" value="'+esc(c.telefone)+'" placeholder="(41) 99999-0000"><div class="helper">Necessário para enviar confirmações pelo WhatsApp.</div></div>'+
+    '<div class="field"><label for="pfEmail">E-mail</label><input class="input-s" id="pfEmail" type="email" value="'+esc(c.email)+'" autocomplete="off" placeholder="paciente@email.com"></div>'+
+    '<div class="field"><label for="pfNasc">Data de nascimento</label><input class="input-s" id="pfNasc" type="date" value="'+esc(c.dataNascimento)+'"></div>'+
+    '<div class="field"><label for="pfFase">Fase de vínculo</label><select class="input-s" id="pfFase">'+faseOpts+'</select></div>'+
+    '<div class="field"><label for="pfObs">Observações gerais</label><textarea class="input-s" id="pfObs" placeholder="Preferências de horário, contato de emergência, etc.">'+esc(c.observacoesGerais)+'</textarea><div class="helper">Não registre conteúdo clínico aqui.</div></div>'+
+    '<div class="field"><label class="chk"><input type="checkbox" id="pfCons"'+(c.consentimento||!edit?" checked":"")+'> Paciente consentiu com o registro e o acompanhamento.</label><div class="helper">Versão 1.0 do termo de consentimento.</div></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="pfCancel">Cancelar</button><button class="btn-s" type="button" id="pfOk">Salvar paciente</button></div>';
+  $("genDialog").showModal();
+  $("pfCancel").onclick = function(){ $("genDialog").close(); };
+  $("pfOk").onclick = function(){
+    var nome = $("pfNome").value.trim();
+    if(nome.length<3){ $("pfNomeErr").textContent="Informe o nome do paciente."; return; }
+    var list = DB.pacientes();
+    var rec = {id: edit?p.id:uid("pa"), terapeutaId: myId(), nome:nome, telefone:$("pfTel").value.trim(), email:$("pfEmail").value.trim(), dataNascimento:$("pfNasc").value, faseVinculo:$("pfFase").value, observacoesGerais:$("pfObs").value, ativo: edit?p.ativo:true,
+      consentimento: $("pfCons").checked ? {texto:"Concordo com o registro das sessões para acompanhamento.", data:new Date().toISOString(), versao:"1.0"} : null,
+      criadoEm: edit?p.criadoEm:new Date().toISOString()};
+    if(edit){ list = list.map(function(x){ return x.id===p.id?rec:x; }); }
+    else list.push(rec);
+    DB.savePacientes(list);
+    $("genDialog").close(); toast(edit?"Paciente atualizado.":"Paciente cadastrado.","success");
+    if(edit) renderScreen(); else renderShell();
+  };
+}
+
+/* Ficha */
+function screenFicha(root){
+  var p = findPaciente(CURRENT.pacienteId);
+  if(!p){ root.innerHTML='<p class="muted">Paciente não encontrado.</p>'; return; }
+  var tab = CURRENT.fichaTab || "sessoes";
+  var html = '<section class="card-s"><div class="row-line" style="border:none;padding:0;"><div style="min-width:0;"><button class="link-s" type="button" data-go="pacientes">&larr; Pacientes</button><h2 style="margin-top:6px;">'+esc(p.nome)+'</h2><div class="btn-row" style="margin-top:6px;"><span class="badge-s">'+esc(FASES[p.faseVinculo])+'</span><span class="'+(p.ativo?"badge-s":"badge-s badge-grey")+'">'+(p.ativo?"Ativo":"Inativo")+'</span><span class="muted" style="font-size:0.85rem;">'+esc(p.telefone||"Sem telefone")+'</span></div></div>';
+  html += '<div class="btn-row"><button class="btn-s btn-out btn-sm" type="button" id="fEdit">Editar</button><button class="btn-s btn-wa btn-sm" type="button" id="fAvisar">'+IC.wa+' Avisar próximo agendamento</button></div></div></section>';
+  html += '<div class="tabs-s" role="tablist" style="margin-top:12px;">';
+  [["sessoes","Sessões"],["pacotes","Pacotes"],["cobrancas","Cobranças"],["dados","Dados"]].forEach(function(t){
+    html += '<button class="tab-s" type="button" role="tab" aria-selected="'+(tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+'</button>';
+  });
+  html += '</div><section class="card-s">';
+  if(tab==="sessoes") html += fichaSessoes(p);
+  if(tab==="pacotes") html += fichaPacotes(p);
+  if(tab==="cobrancas") html += fichaCobrancas(p);
+  if(tab==="dados") html += fichaDados(p);
+  html += '</section>';
+  root.innerHTML = html;
+  $("fEdit").onclick = function(){ openPacienteForm(p); };
+  $("fAvisar").onclick = function(){ sendNextAppointment(p); };
+  root.querySelectorAll("[data-go]").forEach(function(b){ b.onclick=function(){ go(b.getAttribute("data-go")); }; });
+  root.querySelectorAll("[data-tab]").forEach(function(b){ b.onclick=function(){ CURRENT.fichaTab=b.getAttribute("data-tab"); renderScreen(); }; });
+  root.querySelectorAll("[data-wa]").forEach(function(b){ b.onclick=function(){ var s=mySessoes().filter(function(x){ return x.id===b.getAttribute("data-wa"); })[0]; if(s) sendConfirmation(s); }; });
+  root.querySelectorAll("[data-pay]").forEach(function(b){ b.onclick=function(){ openPagamentoDialog(b.getAttribute("data-pay")); }; });
+  root.querySelectorAll("[data-novo-pac]").forEach(function(b){ b.onclick=function(){ openPacoteForm(p.id); }; });
+  root.querySelectorAll("[data-toggle]").forEach(function(b){ b.onclick=function(){ togglePaciente(p.id); }; });
+  root.querySelectorAll("[data-excluir]").forEach(function(b){ b.onclick=function(){ excluirPaciente(p.id); }; });
+  root.querySelectorAll("[data-nova-cob]").forEach(function(b){ b.onclick=function(){ openCobrancaAvulsa(p.id); }; });
+  root.querySelectorAll("[data-novo-ses]").forEach(function(b){ b.onclick=function(){ openSessaoForm({pacienteId:p.id}); }; });
+}
+function fichaSessoes(p){
+  var list = mySessoes().filter(function(s){ return s.pacienteId===p.id; }).sort(function(a,b){ return a.dataHoraISO>b.dataHoraISO?-1:1; });
+  var html = '<div class="row-line" style="border:none;padding:0 0 6px;"><div><h3>Sessões</h3><p class="sub" style="margin:0;">Histórico e próximos atendimentos deste paciente.</p></div><button class="btn-s btn-sm" type="button" data-novo-ses>Agendar sessão</button></div>';
+  if(!list.length) html += '<p class="muted">Nenhuma sessão registrada.</p>';
+  list.forEach(function(s){
+    html += '<div class="row-line"><div><strong>'+esc(fmtDate(s.dataHoraISO))+' às '+esc(fmtTime(s.dataHoraISO))+'</strong><div class="muted" style="font-size:0.8rem;">'+esc(sessProtoName(s))+' · '+fmtBRL(s.valorEmCentavos)+'</div></div><div class="btn-row">'+badgeStatus(s.status)+(s.status==="agendada" && new Date(s.dataHoraISO)>=new Date()?'<button class="btn-s btn-wa btn-sm" type="button" data-wa="'+s.id+'">'+IC.wa+' Enviar confirmação</button>':'')+'</div></div>';
+  });
+  return html;
+}
+function fichaPacotes(p){
+  var list = myPacotes().filter(function(x){ return x.pacienteId===p.id; });
+  var html = '<div class="row-line" style="border:none;padding:0 0 6px;"><div><h3>Pacotes</h3><p class="sub" style="margin:0;">O saldo é calculado a partir das sessões realizadas.</p></div><button class="btn-s btn-sm" type="button" data-novo-pac>Novo pacote</button></div>';
+  if(!list.length) html += '<p class="muted">Nenhum pacote contratado.</p>';
+  list.forEach(function(pk){
+    var pr = findProtocolo(pk.protocoloId); var usadas = usadasPacote(pk); var saldo = saldoPacote(pk);
+    var pct = pk.totalSessoes ? Math.round(usadas/pk.totalSessoes*100) : 0;
+    html += '<div class="card-s" style="margin-bottom:10px;padding:14px;"><div class="row-line" style="border:none;padding:0;"><strong>'+esc(pr?pr.nome:"Pacote")+'</strong><span class="'+(pk.status==="ativo"?"badge-s":"badge-s badge-grey")+'">'+esc(pk.status)+'</span></div>';
+    html += '<div class="muted" style="font-size:0.82rem;margin:4px 0 8px;">Início '+fmtDate(pk.dataInicio)+' · '+fmtBRL(pk.valorTotalEmCentavos)+'</div>';
+    html += '<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div>';
+    html += '<div class="row-line" style="border:none;padding:6px 0 0;"><span class="kpi-cap">'+usadas+' de '+pk.totalSessoes+' sessões realizadas</span><strong>Saldo: '+saldo+'</strong></div></div>';
+  });
+  return html;
+}
+function fichaCobrancas(p){
+  var list = myCobrancas().filter(function(c){ return c.pacienteId===p.id; }).sort(function(a,b){ return a.vencimento<b.vencimento?-1:1; });
+  var html = '<div class="row-line" style="border:none;padding:0 0 6px;"><div><h3>Cobranças</h3><p class="sub" style="margin:0;">Valores em aberto e recebidos deste paciente.</p></div><button class="btn-s btn-sm" type="button" data-nova-cob>Cobrança avulsa</button></div>';
+  if(!list.length) html += '<p class="muted">Nenhuma cobrança.</p>';
+  list.forEach(function(c){
+    var st = cobrancaStatusDerivado(c);
+    html += '<div class="row-line"><div><strong>'+fmtBRL(c.valorEmCentavos)+'</strong><div class="muted" style="font-size:0.8rem;">Venc. '+fmtDate(c.vencimento)+(c.dataPagamento?' · Pago em '+fmtDate(c.dataPagamento)+' ('+esc(FORMAS[c.formaPagamento]||"")+')':'')+'</div></div><div class="btn-row"><span class="'+badgeCls(st)+'">'+esc(STATUS_COB[st])+'</span>'+(st!=="paga"&&st!=="cancelada"?'<button class="btn-s btn-sm" type="button" data-pay="'+c.id+'">Marcar como paga</button>':'')+'</div></div>';
+  });
+  return html;
+}
+function fichaDados(p){
+  var html = '<h3>Dados do paciente</h3><p class="sub">Cadastro, consentimento e observações gerais.</p>';
+  html += '<div class="grid-cards two" style="gap:10px;"><div class="row-line"><span class="muted">E-mail</span><strong>'+esc(p.email||"Não informado")+'</strong></div><div class="row-line"><span class="muted">Nascimento</span><strong>'+(p.dataNascimento?esc(p.dataNascimento.split("-").reverse().join("/")):"Não informado")+'</strong></div></div>';
+  html += '<div class="card-s" style="margin-top:12px;background:#faf7f0;padding:12px;"><strong>Consentimento</strong><p class="sub" style="margin:4px 0 0;">'+(p.consentimento?esc(p.consentimento.texto)+' Registrado em '+fmtDate(p.consentimento.data)+', versão '+esc(p.consentimento.versao)+'.':'Sem consentimento registrado.')+'</p></div>';
+  html += '<div class="card-s" style="margin-top:12px;background:#faf7f0;padding:12px;"><strong>Observações gerais</strong><p class="sub" style="margin:4px 0 0;">'+esc(p.observacoesGerais||"Nenhuma observação registrada.")+'</p></div>';
+  html += '<div class="btn-row" style="margin-top:14px;"><button class="btn-s btn-out btn-sm" type="button" data-toggle>'+(p.ativo?"Desativar paciente":"Reativar paciente")+'</button><button class="btn-s btn-danger btn-sm" type="button" data-excluir>Excluir paciente</button></div>';
+  return html;
+}
+function togglePaciente(id){
+  var list = DB.pacientes(); list.forEach(function(x){ if(x.id===id) x.ativo=!x.ativo; }); DB.savePacientes(list);
+  toast("Situação do paciente atualizada."); renderShell();
+}
+function excluirPaciente(id){
+  var p = findPaciente(id);
+  var d = $("genDialogBody");
+  d.innerHTML = '<h2>Excluir paciente</h2><p class="sub">Isso apaga '+esc(p.nome)+' e também todas as sessões, pacotes e cobranças dele. Esta ação não pode ser desfeita.</p><div class="btn-row"><button class="btn-s btn-out" type="button" id="exCancel">Cancelar</button><button class="btn-s btn-danger" type="button" id="exOk">Excluir definitivamente</button></div>';
+  $("genDialog").showModal();
+  $("exCancel").onclick = function(){ $("genDialog").close(); };
+  $("exOk").onclick = function(){
+    DB.savePacientes(DB.pacientes().filter(function(x){ return x.id!==id; }));
+    DB.saveSessoes(DB.sessoes().filter(function(x){ return x.pacienteId!==id; }));
+    DB.savePacotes(DB.pacotes().filter(function(x){ return x.pacienteId!==id; }));
+    DB.saveCobrancas(DB.cobrancas().filter(function(x){ return x.pacienteId!==id; }));
+    $("genDialog").close(); toast("Paciente excluído."); go("pacientes");
+  };
+}
+function openPacoteForm(pacienteId){
+  var prots = myProtocolos().filter(function(p){ return p.ativo; });
+  if(!prots.length){ toast("Cadastre um protocolo ativo antes de criar um pacote.", "error"); return; }
+  var d = $("genDialogBody");
+  var opts = prots.map(function(x){ return '<option value="'+x.id+'" data-s="'+x.sessoesPrevistas+'" data-v="'+x.valorPadraoEmCentavos+'">'+esc(x.nome)+'</option>'; }).join("");
+  d.innerHTML = '<h2>Novo pacote</h2><p class="sub">Pacote de sessões com saldo calculado automaticamente.</p>'+
+    '<div class="field"><label for="pkProt">Protocolo</label><select class="input-s" id="pkProt">'+opts+'</select></div>'+
+    '<div class="field"><label for="pkTot">Total de sessões</label><input class="input-s" id="pkTot" type="number" min="1" value="'+prots[0].sessoesPrevistas+'"><div class="helper">Sessões incluídas no pacote.</div></div>'+
+    '<div class="field"><label for="pkVal">Valor total (R$)</label><input class="input-s" id="pkVal" type="text" value="'+fmtBRL(prots[0].valorPadraoEmCentavos*prots[0].sessoesPrevistas).replace("R$ ","")+'"><div class="helper">Pode ser diferente do valor padrão do protocolo.</div><div class="err" id="pkErr"></div></div>'+
+    '<div class="field"><label for="pkIni">Data de início</label><input class="input-s" id="pkIni" type="date" value="'+new Date().toISOString().slice(0,10)+'"></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="pkCancel">Cancelar</button><button class="btn-s" type="button" id="pkOk">Criar pacote</button></div>';
+  $("genDialog").showModal();
+  $("pkProt").onchange = function(){ var o=$("pkProt").selectedOptions[0]; $("pkTot").value=o.getAttribute("data-s"); $("pkVal").value=fmtBRL(Number(o.getAttribute("data-v"))*Number(o.getAttribute("data-s"))).replace("R$ ",""); };
+  $("pkCancel").onclick = function(){ $("genDialog").close(); };
+  $("pkOk").onclick = function(){
+    var tot = parseInt($("pkTot").value,10); var v = parseMoney($("pkVal").value);
+    if(!tot || tot<1){ $("pkErr").textContent="Informe um número de sessões maior que zero."; return; }
+    if(v===null){ $("pkErr").textContent="Informe um valor válido."; return; }
+    var list = DB.pacotes();
+    list.push({id:uid("pk"),pacienteId:pacienteId,protocoloId:$("pkProt").value,totalSessoes:tot,valorTotalEmCentavos:v,dataInicio:new Date($("pkIni").value+"T12:00:00").toISOString(),status:"ativo",criadoEm:new Date().toISOString()});
+    DB.savePacotes(list);
+    $("genDialog").close(); toast("Pacote criado.","success"); renderScreen();
+  };
+}
+function openCobrancaAvulsa(pacienteId){
+  var d = $("genDialogBody");
+  d.innerHTML = '<h2>Cobrança avulsa</h2><p class="sub">Cobrança que não está ligada a um pacote.</p>'+
+    '<div class="field"><label for="cbVal">Valor (R$)</label><input class="input-s" id="cbVal" type="text" value="'+fmtBRL(valorPadraoTerapeuta()).replace("R$ ","")+'"><div class="err" id="cbErr"></div></div>'+
+    '<div class="field"><label for="cbVenc">Vencimento</label><input class="input-s" id="cbVenc" type="date" value="'+new Date(Date.now()+7*86400000).toISOString().slice(0,10)+'"></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="cbCancel">Cancelar</button><button class="btn-s" type="button" id="cbOk">Gerar cobrança</button></div>';
+  $("genDialog").showModal();
+  $("cbCancel").onclick = function(){ $("genDialog").close(); };
+  $("cbOk").onclick = function(){
+    var v = parseMoney($("cbVal").value);
+    if(v===null||v<=0){ $("cbErr").textContent="Informe um valor maior que zero."; return; }
+    var list = DB.cobrancas();
+    list.push({id:uid("cb"),pacienteId:pacienteId,origemTipo:"avulsa",origemId:null,valorEmCentavos:v,vencimento:new Date($("cbVenc").value+"T12:00:00").toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date().toISOString()});
+    DB.saveCobrancas(list); $("genDialog").close(); toast("Cobrança gerada.","success"); renderShell();
+  };
+}
+function openPagamentoDialog(id){
+  var d = $("genDialogBody");
+  var opts = Object.keys(FORMAS).map(function(k){ return '<option value="'+k+'">'+FORMAS[k]+'</option>'; }).join("");
+  d.innerHTML = '<h2>Marcar como paga</h2><p class="sub">Informe a forma de pagamento recebida.</p><div class="field"><label for="pgForma">Forma de pagamento</label><select class="input-s" id="pgForma">'+opts+'</select></div><div class="btn-row"><button class="btn-s btn-out" type="button" id="pgCancel">Cancelar</button><button class="btn-s" type="button" id="pgOk">Confirmar pagamento</button></div>';
+  $("genDialog").showModal();
+  $("pgCancel").onclick = function(){ $("genDialog").close(); };
+  $("pgOk").onclick = function(){
+    var list = DB.cobrancas(); list.forEach(function(c){ if(c.id===id){ c.status="paga"; c.dataPagamento=new Date().toISOString(); c.formaPagamento=$("pgForma").value; } });
+    DB.saveCobrancas(list); $("genDialog").close(); toast("Cobrança marcada como paga.","success"); renderShell();
+  };
+}
+
+/* Protocolos */
+function screenProtocolos(root){
+  var list = myProtocolos();
+  var html = '<section class="card-s"><div class="row-line" style="border:none;padding:0 0 6px;"><div><h2>Protocolos</h2><p class="sub" style="margin:0;">Catálogo de terapias oferecidas, com valor padrão e número de sessões previstas.</p></div><button class="btn-s" type="button" id="btnNovoProt">Novo protocolo</button></div>';
+  html += '<div class="btn-row"><span class="badge-s">'+list.filter(function(x){return x.ativo;}).length+' ativos</span><span class="badge-s badge-grey">'+list.filter(function(x){return !x.ativo;}).length+' inativos</span></div></section>';
+  html += '<section class="card-s" style="margin-top:12px;padding:6px 14px;"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nome</th><th>Sessões</th><th>Valor padrão</th><th>Situação</th><th></th></tr></thead><tbody>';
+  if(!list.length) html += '<tr><td colspan="5" class="muted">Nenhum protocolo cadastrado.</td></tr>';
+  list.forEach(function(x){
+    html += '<tr><td><strong>'+esc(x.nome)+'</strong><div class="muted" style="font-size:0.8rem;">'+esc(x.descricao)+'</div></td><td>'+x.sessoesPrevistas+'</td><td>'+fmtBRL(x.valorPadraoEmCentavos)+'</td><td><span class="'+(x.ativo?"badge-s":"badge-s badge-grey")+'">'+(x.ativo?"Ativo":"Inativo")+'</span></td><td><div class="btn-row"><button class="btn-s btn-out btn-sm" type="button" data-edit-prot="'+x.id+'">Editar</button><button class="btn-s btn-ghost btn-sm" type="button" data-tog-prot="'+x.id+'">'+(x.ativo?"Desativar":"Ativar")+'</button></div></td></tr>';
+  });
+  html += '</tbody></table></div></section>';
+  root.innerHTML = html;
+  $("btnNovoProt").onclick = function(){ openProtocoloForm(null); };
+  root.querySelectorAll("[data-edit-prot]").forEach(function(b){ b.onclick=function(){ openProtocoloForm(findProtocolo(b.getAttribute("data-edit-prot"))); }; });
+  root.querySelectorAll("[data-tog-prot]").forEach(function(b){ b.onclick=function(){
+    var all = DB.protocolos(); all.forEach(function(x){ if(x.id===b.getAttribute("data-tog-prot")) x.ativo=!x.ativo; }); DB.saveProtocolos(all); toast("Protocolo atualizado."); renderScreen();
+  }; });
+}
+function openProtocoloForm(p){
+  var edit=!!p; var c = p || {nome:"",descricao:"",sessoesPrevistas:4,valorPadraoEmCentavos:18000,ativo:true};
+  var d = $("genDialogBody");
+  d.innerHTML = '<h2>'+(edit?"Editar protocolo":"Novo protocolo")+'</h2><p class="sub">Descreva a terapia e defina o valor padrão.</p>'+
+    '<div class="field"><label for="prNome">Nome</label><input class="input-s" id="prNome" value="'+esc(c.nome)+'" placeholder="Ex.: Florais de Bach"><div class="err" id="prErr"></div></div>'+
+    '<div class="field"><label for="prDesc">Descrição</label><textarea class="input-s" id="prDesc" placeholder="Resumo do que é oferecido">'+esc(c.descricao)+'</textarea></div>'+
+    '<div class="field"><label for="prSes">Sessões previstas</label><input class="input-s" id="prSes" type="number" min="1" value="'+c.sessoesPrevistas+'"></div>'+
+    '<div class="field"><label for="prVal">Valor padrão (R$)</label><input class="input-s" id="prVal" type="text" value="'+fmtBRL(c.valorPadraoEmCentavos).replace("R$ ","")+'"><div class="helper">Usado ao agendar sessões deste protocolo.</div></div>'+
+    '<div class="btn-row"><button class="btn-s btn-out" type="button" id="prCancel">Cancelar</button><button class="btn-s" type="button" id="prOk">Salvar protocolo</button></div>';
+  $("genDialog").showModal();
+  $("prCancel").onclick = function(){ $("genDialog").close(); };
+  $("prOk").onclick = function(){
+    var nome = $("prNome").value.trim(); var v = parseMoney($("prVal").value);
+    if(nome.length<3){ $("prErr").textContent="Informe o nome do protocolo."; return; }
+    if(v===null){ $("prErr").textContent="Informe um valor válido."; return; }
+    var rec = {id: edit?p.id:uid("pr"), terapeutaId: myId(), nome:nome, descricao:$("prDesc").value.trim(), sessoesPrevistas: Math.max(1,parseInt($("prSes").value,10)||1), valorPadraoEmCentavos:v, ativo: edit?p.ativo:true};
+    var list = DB.protocolos();
+    if(edit) list = list.map(function(x){ return x.id===p.id?rec:x; }); else list.push(rec);
+    DB.saveProtocolos(list); $("genDialog").close(); toast("Protocolo salvo.","success"); renderScreen();
+  };
+}
+
+/* Financeiro */
+function screenFinanceiro(root){
+  var hoje = new Date(); var all = myCobrancas();
+  var periodo = finFiltro.periodo;
+  var list = all.filter(function(c){
+    var st = cobrancaStatusDerivado(c);
+    if(finFiltro.status!=="todos" && st!==finFiltro.status) return false;
+    var d = new Date(c.vencimento);
+    if(periodo==="mes" && !(d.getMonth()===hoje.getMonth() && d.getFullYear()===hoje.getFullYear())) return false;
+    if(periodo==="ano" && d.getFullYear()!==hoje.getFullYear()) return false;
+    return true;
+  }).sort(function(a,b){ return a.vencimento<b.vencimento?-1:1; });
+  var recebido = all.filter(function(c){ return cobrancaStatusDerivado(c)==="paga"; }).reduce(function(a,c){ return a+c.valorEmCentavos; },0);
+  var pendente = all.filter(function(c){ return cobrancaStatusDerivado(c)==="pendente"; }).reduce(function(a,c){ return a+c.valorEmCentavos; },0);
+  var vencido = all.filter(function(c){ return cobrancaStatusDerivado(c)==="vencida"; }).reduce(function(a,c){ return a+c.valorEmCentavos; },0);
+  var html = '<div class="kpi-grid" style="margin-bottom:12px;">'+kpiCard("Recebido", fmtBRL(recebido), "Total já pago")+kpiCard("Pendente", fmtBRL(pendente), "Dentro do prazo")+kpiCard("Vencido", fmtBRL(vencido), "Passou do vencimento")+kpiCard("Cobranças", String(all.length), "no total da conta")+'</div>';
+  html += '<section class="card-s"><div class="row-line" style="border:none;padding:0 0 6px;"><div><h2>Financeiro</h2><p class="sub" style="margin:0;">Filtre por período e status. Cobranças vencidas aparecem automaticamente.</p></div><button class="btn-s" type="button" id="btnCobAvulsa">Cobrança avulsa</button></div>';
+  html += '<div class="grid-cards two" style="gap:10px;margin-top:8px;"><div class="field"><label for="fiPer">Período</label><select class="input-s" id="fiPer"><option value="mes"'+(periodo==="mes"?" selected":"")+'>Este mês</option><option value="ano"'+(periodo==="ano"?" selected":"")+'>Este ano</option><option value="todos"'+(periodo==="todos"?" selected":"")+'>Todo o período</option></select></div>';
+  html += '<div class="field"><label for="fiSt">Status</label><select class="input-s" id="fiSt">';
+  [["todos","Todos"],["pendente","Pendentes"],["vencida","Vencidas"],["paga","Pagas"]].forEach(function(o){ html += '<option value="'+o[0]+'"'+(finFiltro.status===o[0]?" selected":"")+'>'+o[1]+'</option>'; });
+  html += '</select></div></div></section>';
+  html += '<section class="card-s" style="margin-top:12px;padding:6px 14px;"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Paciente</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody>';
+  if(!list.length) html += '<tr><td colspan="5" class="muted">Nenhuma cobrança neste filtro.</td></tr>';
+  list.forEach(function(c){
+    var p = findPaciente(c.pacienteId); var st = cobrancaStatusDerivado(c);
+    html += '<tr><td><strong>'+esc(p?p.nome:"")+'</strong><div class="muted" style="font-size:0.78rem;">'+esc(c.origemTipo)+'</div></td><td>'+fmtDate(c.vencimento)+'</td><td>'+fmtBRL(c.valorEmCentavos)+'</td><td><span class="'+badgeCls(st)+'">'+esc(STATUS_COB[st])+'</span></td><td>'+(st!=="paga"&&st!=="cancelada"?'<button class="btn-s btn-sm" type="button" data-pay="'+c.id+'">Marcar como paga</button>':'<span class="muted" style="font-size:0.8rem;">'+esc(FORMAS[c.formaPagamento]||"")+'</span>')+'</td></tr>';
+  });
+  html += '</tbody></table></div></section>';
+  root.innerHTML = html;
+  $("fiPer").onchange = function(){ finFiltro.periodo=$("fiPer").value; renderScreen(); };
+  $("fiSt").onchange = function(){ finFiltro.status=$("fiSt").value; renderScreen(); };
+  $("btnCobAvulsa").onclick = function(){
+    var ps = myPacientes(); if(!ps.length){ toast("Cadastre um paciente primeiro.","error"); return; }
+    var d=$("genDialogBody");
+    var opts = ps.map(function(p){ return '<option value="'+p.id+'">'+esc(p.nome)+'</option>'; }).join("");
+    d.innerHTML = '<h2>Cobrança avulsa</h2><p class="sub">Escolha o paciente e o valor.</p><div class="field"><label for="cvPac">Paciente</label><select class="input-s" id="cvPac">'+opts+'</select></div><div class="field"><label for="cvVal">Valor (R$)</label><input class="input-s" id="cvVal" type="text" value="'+fmtBRL(valorPadraoTerapeuta()).replace("R$ ","")+'"><div class="err" id="cvErr"></div></div><div class="btn-row"><button class="btn-s btn-out" type="button" id="cvCancel">Cancelar</button><button class="btn-s" type="button" id="cvOk">Gerar</button></div>';
+    $("genDialog").showModal();
+    $("cvCancel").onclick=function(){ $("genDialog").close(); };
+    $("cvOk").onclick=function(){ var v=parseMoney($("cvVal").value); if(v===null||v<=0){ $("cvErr").textContent="Informe um valor válido."; return; } var l=DB.cobrancas(); l.push({id:uid("cb"),pacienteId:$("cvPac").value,origemTipo:"avulsa",origemId:null,valorEmCentavos:v,vencimento:new Date(Date.now()+7*86400000).toISOString(),dataPagamento:null,formaPagamento:null,status:"pendente",criadoEm:new Date().toISOString()}); DB.saveCobrancas(l); $("genDialog").close(); toast("Cobrança gerada.","success"); renderScreen(); };
+  };
+  root.querySelectorAll("[data-pay]").forEach(function(b){ b.onclick=function(){ openPagamentoDialog(b.getAttribute("data-pay")); }; });
+}
+
+/* Configurações */
+function screenConfig(root){
+  var t = currentTherapist(); var ident = t.identidade || {};
+  var last = t.ultimoBackupEm;
+  var nunca = !last;
+  var velho = !nunca && (Date.now()-new Date(last).getTime()) > 7*86400000;
+  var html = '<section class="card-s" id="cfgIdent"><h2>Identidade do consultório</h2><p class="sub">Nome e logo aparecem no cabeçalho e nos títulos da página.</p>';
+  html += '<div class="field"><label for="cfNomeC">Nome do consultório</label><input class="input-s" id="cfNomeC" value="'+esc(ident.nomeConsultorio||"")+'" placeholder="Consultório Sereno"><div class="helper">Se ficar vazio, o app usa "Consultório Sereno".</div></div>';
+  html += '<div class="field"><label for="cfNomeE">Nome que aparece na interface</label><input class="input-s" id="cfNomeE" value="'+esc(ident.nomeExibido||"")+'" placeholder="Ex.: Clínica Sereno"><div class="helper">Versão curta usada no cabeçalho e no painel.</div></div>';
+  html += '<div class="field"><span style="font-weight:600;font-size:0.85rem;">Logo</span><div class="row-line" style="border:none;padding:0;"><div class="logo-prev" id="logoPrev">'+(ident.logoDataUrl?'<img alt="Pré-visualização da logo" src="'+ident.logoDataUrl+'">':'<span class="muted" style="font-size:0.8rem;">Sem logo</span>')+'</div><div class="btn-row"><label class="btn-s btn-out btn-sm" for="cfLogo" style="cursor:pointer;">Enviar logo</label><input type="file" id="cfLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="position:absolute;width:1px;height:1px;opacity:0;"><button class="btn-s btn-ghost btn-sm" type="button" id="cfLogoRm">Remover logo</button></div></div><div class="helper">PNG, JPEG, WEBP ou SVG, até 400 KB. A imagem é reduzida para 256 px de largura.</div><div class="err" id="cfLogoErr"></div></div>';
+  html += '<button class="btn-s" type="button" id="cfSaveIdent">Salvar identidade</button></section>';
+
+  html += '<section class="card-s" style="margin-top:12px;"><h2>Dados do profissional</h2><p class="sub">Informações que aparecem nas mensagens e nos recibos.</p>';
+  html += '<div class="field"><label for="cfNome">Nome</label><input class="input-s" id="cfNome" value="'+esc(t.nome)+'" autocomplete="name"></div>';
+  html += '<div class="field"><label for="cfCid">Cidade</label><input class="input-s" id="cfCid" value="'+esc(t.cidade)+'" autocomplete="address-level2"></div>';
+  html += '<div class="field"><label for="cfVal">Valor padrão da sessão (R$)</label><input class="input-s" id="cfVal" type="text" value="'+fmtBRL(t.valorPadraoSessaoEmCentavos).replace("R$ ","")+'"><div class="helper">Preenche o valor ao agendar uma sessão.</div><div class="err" id="cfValErr"></div></div>';
+  html += '<button class="btn-s" type="button" id="cfSaveProf">Salvar dados</button></section>';
+
+  html += '<section class="card-s" style="margin-top:12px;"><h2>Mensagem de confirmação de consulta</h2><p class="sub">Texto que abre no WhatsApp ao confirmar uma sessão.</p>';
+  html += '<div class="field"><label for="cfMsg">Modelo da mensagem</label><textarea class="input-s" id="cfMsg">'+esc(t.modeloMensagemWhatsapp||MSG_PADRAO)+'</textarea></div>';
+  html += '<div class="btn-row" style="margin-bottom:8px;"><span class="badge-s badge-grey">{paciente}</span><span class="badge-s badge-grey">{terapeuta}</span><span class="badge-s badge-grey">{consultorio}</span><span class="badge-s badge-grey">{data}</span><span class="badge-s badge-grey">{hora}</span><span class="badge-s badge-grey">{protocolo}</span><span class="badge-s badge-grey">{valor}</span></div>';
+  html += '<p class="helper">O app apenas abre o WhatsApp com a mensagem pronta. O envio é feito por você.</p>';
+  html += '<div class="btn-row"><button class="btn-s" type="button" id="cfSaveMsg">Salvar mensagem</button><button class="btn-s btn-out" type="button" id="cfResetMsg">Restaurar padrão</button></div></section>';
+
+  html += '<section class="card-s" style="margin-top:12px;"><h2>Horário de atendimento</h2><p class="sub">Define os horários sugeridos no calendário e nos horários vagos.</p>';
+  html += '<div class="tbl-wrap"><table class="tbl days-table"><thead><tr><th>Dia</th><th>Ativo</th><th>Início</th><th>Fim</th><th>Duração (min)</th></tr></thead><tbody>';
+  (t.horarios||defaultHorarios()).forEach(function(hz,i){
+    html += '<tr><td><strong>'+DIAS_CFG[i]+'</strong></td><td><input type="checkbox" data-hz="'+i+'" data-k="ativo"'+(hz.ativo?" checked":"")+' aria-label="Ativo '+DIAS_CFG[i]+'"></td><td><input type="time" data-hz="'+i+'" data-k="inicio" value="'+hz.inicio+'" aria-label="Início '+DIAS_CFG[i]+'"></td><td><input type="time" data-hz="'+i+'" data-k="fim" value="'+hz.fim+'" aria-label="Fim '+DIAS_CFG[i]+'"></td><td><input type="number" min="15" step="5" data-hz="'+i+'" data-k="duracaoMin" value="'+hz.duracaoMin+'" aria-label="Duração '+DIAS_CFG[i]+'"></td></tr>';
+  });
+  html += '</tbody></table></div><div class="btn-row" style="margin-top:10px;"><button class="btn-s" type="button" id="cfSaveHz">Salvar horários</button></div></section>';
+
+  html += '<section class="card-s" style="margin-top:12px;'+((nunca||velho)?'border-color:#d9a441;background:#fdf6e3;':'')+'"><h2>Backup</h2>';
+  html += '<p class="sub" style="'+((nunca||velho)?'color:#6b4f12;font-weight:600;':'')+'">'+(nunca?"Você ainda não fez backup dos seus dados.":"Último backup: "+fmtDate(last)+" às "+fmtTime(last))+'</p>';
+  html += '<p class="helper">Exporte um arquivo JSON regularmente e guarde em local seguro.</p>';
+  html += '<div class="btn-row"><button class="btn-s" type="button" id="cfExport">Exportar JSON</button><label class="btn-s btn-out" for="cfImport" style="cursor:pointer;">Importar JSON</label><input type="file" id="cfImport" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0;"></div></section>';
+
+  html += '<section class="card-s" style="margin-top:12px;"><h2>Conta</h2><p class="sub">Encerre a sessão neste navegador ou apague os dados desta conta.</p>';
+  html += '<div class="btn-row"><button class="btn-s btn-out" type="button" id="cfLogout">Sair</button><button class="btn-s btn-danger" type="button" id="cfWipe">Excluir todos os dados da conta</button></div></section>';
+  root.innerHTML = html;
+
+  $("cfSaveIdent").onclick = function(){
+    var nomeC = $("cfNomeC").value.trim() || "Consultório Sereno";
+    var nomeE = $("cfNomeE").value.trim() || nomeC;
+    t.identidade = {nomeConsultorio:nomeC, nomeExibido:nomeE, logoDataUrl: ident.logoDataUrl||""};
+    saveTherapist(t); toast("Identidade salva.","success"); renderShell();
+  };
+  $("cfLogo").onchange = function(){
+    var f = $("cfLogo").files[0]; if(!f) return;
+    setErr("cfLogoErr","");
+    if(["image/png","image/jpeg","image/webp","image/svg+xml"].indexOf(f.type)<0){ setErr("cfLogoErr","Formato não aceito. Use PNG, JPEG, WEBP ou SVG."); return; }
+    if(f.size>400*1024){ setErr("cfLogoErr","Arquivo acima de 400 KB. Reduza a imagem e tente de novo."); return; }
+    var reader = new FileReader();
+    reader.onerror = function(){ setErr("cfLogoErr","Não foi possível ler este arquivo."); };
+    reader.onload = function(){
+      var img = new Image();
+      img.onerror = function(){ setErr("cfLogoErr","Não foi possível carregar esta imagem."); };
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth||256, hh = img.naturalHeight||256;
+          var scale = Math.min(1, 256/w);
+          var cv = document.createElement("canvas"); cv.width = Math.max(1,Math.round(w*scale)); cv.height = Math.max(1,Math.round(hh*scale));
+          cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+          var url = cv.toDataURL(f.type==="image/png"||f.type==="image/svg+xml"?"image/png":"image/jpeg",0.92);
+          if(url.length>400*1024){ setErr("cfLogoErr","A logo ficou grande demais depois de reduzida. Tente outra imagem."); return; }
+          t.identidade = Object.assign({}, t.identidade||{}, {logoDataUrl:url});
+          saveTherapist(t); toast("Logo salva.","success"); renderShell();
+        }catch(e){ setErr("cfLogoErr","Não foi possível processar a logo."); }
+      };
+      img.src = reader.result;
+    };
+    try{ reader.readAsDataURL(f); }catch(e){ setErr("cfLogoErr","Não foi possível ler este arquivo."); }
+  };
+  $("cfLogoRm").onclick = function(){ t.identidade = Object.assign({}, t.identidade||{}, {logoDataUrl:""}); saveTherapist(t); toast("Logo removida."); renderShell(); };
+  $("cfSaveProf").onclick = function(){
+    var v = parseMoney($("cfVal").value);
+    if(v===null){ setErr("cfValErr","Informe um valor válido."); return; }
+    t.nome = $("cfNome").value.trim() || t.nome; t.cidade = $("cfCid").value.trim(); t.valorPadraoSessaoEmCentavos = v;
+    saveTherapist(t); toast("Dados salvos.","success"); renderShell();
+  };
+  $("cfSaveMsg").onclick = function(){ t.modeloMensagemWhatsapp = $("cfMsg").value; saveTherapist(t); toast("Mensagem salva.","success"); };
+  $("cfResetMsg").onclick = function(){ t.modeloMensagemWhatsapp = MSG_PADRAO; saveTherapist(t); toast("Mensagem restaurada."); renderScreen(); };
+  $("cfSaveHz").onclick = function(){
+    var hz = (t.horarios||defaultHorarios()).map(function(x,i){
+      var g = function(k){ return root.querySelector('[data-hz="'+i+'"][data-k="'+k+'"]'); };
+      return {diaSemana:i, ativo:g("ativo").checked, inicio:g("inicio").value||"08:00", fim:g("fim").value||"19:00", duracaoMin: Math.max(15, parseInt(g("duracaoMin").value,10)||60)};
+    });
+    t.horarios = hz; saveTherapist(t); toast("Horários salvos.","success"); renderScreen();
+  };
+  $("cfExport").onclick = function(){ exportBackup(); };
+  $("cfImport").onchange = function(){ importBackup($("cfImport").files[0]); };
+  $("cfLogout").onclick = function(){ SESSION.set(null); toast("Sessão encerrada."); boot(); };
+  $("cfWipe").onclick = function(){
+    var d=$("genDialogBody");
+    d.innerHTML = '<h2>Excluir todos os dados da conta</h2><p class="sub">Esta ação apaga pacientes, protocolos, sessões, pacotes e cobranças desta conta. Para confirmar, digite EXCLUIR.</p><div class="field"><label for="wipeTxt">Digite EXCLUIR</label><input class="input-s" id="wipeTxt" autocomplete="off"><div class="err" id="wipeErr"></div></div><div class="btn-row"><button class="btn-s btn-out" type="button" id="wipeCancel">Cancelar</button><button class="btn-s btn-danger" type="button" id="wipeOk">Excluir tudo</button></div>';
+    $("genDialog").showModal();
+    $("wipeCancel").onclick=function(){ $("genDialog").close(); };
+    $("wipeOk").onclick=function(){
+      if($("wipeTxt").value!=="EXCLUIR"){ $("wipeErr").textContent="Digite EXCLUIR exatamente para confirmar."; return; }
+      var id = myId();
+      var pacIds = {}; myPacientes().forEach(function(p){ pacIds[p.id]=true; });
+      DB.savePacientes(DB.pacientes().filter(function(x){ return x.terapeutaId!==id; }));
+      DB.saveProtocolos(DB.protocolos().filter(function(x){ return x.terapeutaId!==id; }));
+      DB.saveSessoes(DB.sessoes().filter(function(x){ return !pacIds[x.pacienteId]; }));
+      DB.savePacotes(DB.pacotes().filter(function(x){ return !pacIds[x.pacienteId]; }));
+      DB.saveCobrancas(DB.cobrancas().filter(function(x){ return !pacIds[x.pacienteId]; }));
+      $("genDialog").close(); toast("Dados da conta excluídos."); CURRENT.screen="painel"; renderShell();
+    };
+  };
+}
+
+function exportBackup(){
+  var t = currentTherapist();
+  var payload = { app:"consultorio-sereno", versao:1, exportadoEm:new Date().toISOString(),
+    terapeuta: t, pacientes: myPacientes(), protocolos: myProtocolos(), pacotes: myPacotes(), sessoes: mySessoes(), cobrancas: myCobrancas() };
+  var blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a"); a.href=url; a.download = "consultorio-sereno-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  t.ultimoBackupEm = new Date().toISOString(); saveTherapist(t);
+  toast("Backup exportado.","success"); renderScreen();
+}
+function importBackup(file){
+  if(!file){ return; }
+  var reader = new FileReader();
+  reader.onerror = function(){ toast("Não foi possível ler o arquivo.","error"); };
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(reader.result);
+      if(!data || data.app!=="consultorio-sereno" || !data.terapeuta){ toast("Arquivo não reconhecido. Use um backup desta versão.","error"); return; }
+      var tid = myId();
+      var novo = data.terapeuta;
+      if(novo.id!==tid){ toast("Este backup pertence a outra conta.","error"); return; }
+      var keepT = currentTherapist();
+      keepT.identidade = novo.identidade||keepT.identidade; keepT.horarios = novo.horarios||keepT.horarios; keepT.modeloMensagemWhatsapp = novo.modeloMensagemWhatsapp||keepT.modeloMensagemWhatsapp; keepT.valorPadraoSessaoEmCentavos = novo.valorPadraoSessaoEmCentavos;
+      keepT.ultimoBackupEm = new Date().toISOString();
+      saveTherapist(keepT);
+      var pacIds = {}; (data.pacientes||[]).forEach(function(p){ pacIds[p.id]=true; });
+      DB.savePacientes(DB.pacientes().filter(function(x){ return x.terapeutaId!==tid; }).concat(data.pacientes||[]));
+      DB.saveProtocolos(DB.protocolos().filter(function(x){ return x.terapeutaId!==tid; }).concat(data.protocolos||[]));
+      DB.saveSessoes(DB.sessoes().filter(function(x){ return !pacIds[x.pacienteId]; }).concat(data.sessoes||[]));
+      DB.savePacotes(DB.pacotes().filter(function(x){ return !pacIds[x.pacienteId]; }).concat(data.pacotes||[]));
+      DB.saveCobrancas(DB.cobrancas().filter(function(x){ return !pacIds[x.pacienteId]; }).concat(data.cobrancas||[]));
+      toast("Backup importado com sucesso.","success"); renderShell();
+    }catch(e){ toast("Arquivo inválido. Verifique se é um JSON exportado pelo app.","error"); }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== login / signup bindings ===== */
+$("btnLogin").addEventListener("click", function(){
+  clearErrs(["loginEmailErr","loginPassErr"]);
+  var em = $("loginEmail").value.trim(); var pw = $("loginPass").value;
+  if(!em){ setErr("loginEmailErr","Informe o e-mail cadastrado."); return; }
+  if(!pw){ setErr("loginPassErr","Informe a senha."); return; }
+  var r = loginWith(em,pw);
+  if(r.err==="email") setErr("loginEmailErr", r.msg);
+  else if(r.err==="senha") setErr("loginPassErr", r.msg);
+  else { toast("Bem-vindo de volta.","success"); boot(); }
+});
+$("loginPass").addEventListener("keydown", function(e){ if(e.key==="Enter") $("btnLogin").click(); });
+$("btnToSignup").addEventListener("click", function(){ $("loginBox").classList.add("hidden"); $("signupBox").classList.remove("hidden"); });
+$("btnToLogin").addEventListener("click", function(){ $("signupBox").classList.add("hidden"); $("loginBox").classList.remove("hidden"); });
+$("btnSignup").addEventListener("click", doSignup);
+$("btnProblems").addEventListener("click", function(){ var p=$("problemsPanel"); p.classList.toggle("hidden"); if(!p.classList.contains("hidden")) renderAuthProblems(); });
+$("btnProblemsCreate").addEventListener("click", function(){ $("loginBox").classList.add("hidden"); $("signupBox").classList.remove("hidden"); });
+$("btnShowKeys").addEventListener("click", showKeys);
+$("btnLoadExampleAuth").addEventListener("click", function(){
+  var list = DB.terapeutas();
+  var demo = {id:"t_demo_ana", nome:"Ana Beatriz Lemos", email:"ana@consultoriosereno.com.br", senhaHash:hashPass("123456"), cidade:"Curitiba/PR",
+    valorPadraoSessaoEmCentavos:22000, identidade:{nomeConsultorio:"Consultório Sereno", nomeExibido:"Ana Lemos", logoDataUrl:""},
+    modeloMensagemWhatsapp:MSG_PADRAO, horarios:defaultHorarios(), ultimoBackupEm:null, criadoEm:new Date().toISOString()};
+  if(!list.some(function(x){ return x.id===demo.id; })){ list.push(demo); DB.saveTerapeutas(list); seedExample(demo.id); }
+  $("loginEmail").value = demo.email; $("loginPass").value = "123456";
+  toast("Dados de exemplo carregados. Você pode entrar com a conta de demonstração.","success");
+});
+
+/* ===== boot ===== */
+function boot(){
+  var t = currentTherapist();
+  if(!t){
+    SESSION.set(null);
+    $("appRoot").classList.add("hidden"); $("bottomNav").classList.add("hidden");
+    $("authRoot").classList.remove("hidden");
+    $("loginBox").classList.remove("hidden"); $("signupBox").classList.add("hidden");
+    document.title = "Consultório Sereno · Gestão para Terapeutas";
+    return;
+  }
+  renderShell();
+}
+document.addEventListener("DOMContentLoaded", function(){
+  window.addEventListener("resize", function(){ if(window.innerWidth>=900) closeSheet(); });
+  boot();
+});
+if(document.readyState!=="loading"){ try{ boot(); }catch(e){} }
+})();
+</script>
 </body>
 </html>
